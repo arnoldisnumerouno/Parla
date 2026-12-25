@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PARLA</title>
+<meta name="description" content="A 13-week spoken Italian course for beginners.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101713" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-ext-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-ext-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+:root{color-scheme:light dark;--paper:light-dark(#F2F4EF,#101713);--card:light-dark(#fff,#18211C);--ink:light-dark(#17231D,#E6ECE7);--muted:light-dark(#54635A,#9AAAA0);--line:light-dark(#D7DED5,#2B3730);--accent:light-dark(#B8322A,#E8695C);--on:light-dark(#fff,#1A0C0A);--good:light-dark(#2D6A4D,#6BC096);--goodbg:light-dark(#DFEEE5,#17301F);--warnbg:light-dark(#F5EBD8,#33270F);--badbg:light-dark(#F6E3E0,#3A1F1B);--hero:light-dark(#17231D,#22382C);--head:"Bricolage Grotesque",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,p,ul,ol{margin:0;padding:0}h1{font:800 1.9rem/1.1 var(--head);text-wrap:balance}h2{font:700 1.2rem/1.2 var(--head)}
+.note{color:var(--muted);font-size:.9rem}.stack{display:flex;flex-direction:column;gap:12px}.stack-lg,main section{display:flex;flex-direction:column;gap:20px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}header>div,main{max-width:620px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}header>div{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;padding-block:6px}main{padding-block:20px 104px}
+.brand{font:800 1.25rem var(--head);margin-right:auto}nav{position:fixed;inset:auto 0 0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding:4px max(8px,calc(50% - 310px)) calc(4px + env(safe-area-inset-bottom,0px))}nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.85rem;color:var(--muted);text-decoration:none;padding:6px;border-radius:10px}nav a[aria-current]{color:var(--accent);font-weight:700}
+.btn{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:6px}.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}textarea{font:14px/1.4 ui-monospace,monospace;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}.wz{min-height:46vh;justify-content:center}.wz .opts button{min-height:56px;font-size:1.1rem}select,.wz input{width:100%}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:9px 15px}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}.primary{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}.ghost{background:none}.small{font-size:.9rem;padding:6px 12px;flex:none}.wide{width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}input{background:var(--paper)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.hero{background:var(--hero);color:#F2F4EF;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.hero .goal{font:800 1.7rem/1.1 var(--head)}.sub{opacity:.8}.hello{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{border-top:3px solid var(--ink);padding-top:8px;display:flex;flex-direction:column;font-size:.875rem;line-height:1.25;color:var(--muted)}.stat b{font:800 1.7rem/1.1 var(--head);color:var(--ink)}
+.chip{font-size:.875rem;padding:3px 10px;border-radius:99px}.correct{background:var(--goodbg)}.almost{background:var(--warnbg)}.wrong{background:var(--badbg)}
+.track{list-style:none;display:flex;flex-direction:column;gap:12px}.track li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.track .wk{grid-column:1/-1;font-size:.875rem;color:var(--muted)}.track .bar{grid-column:1/-1;grid-row:3;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;background:var(--accent)}.track .done i{background:var(--good)}.track .ct{font-size:.9rem;font-variant-numeric:tabular-nums}
+.steps{display:flex;gap:4px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps .on{background:var(--accent)}
+.big{font:700 1.4rem/1.25 var(--head)}.it{font-size:1.1rem}.items{display:flex;flex-direction:column;gap:8px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.voicebox{display:flex;gap:8px;flex-wrap:wrap}.voicebox input{flex:1 1 200px}.mic{display:inline-flex;align-items:center;gap:8px;border-color:var(--accent)}.dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}.mic.live{background:var(--accent);color:var(--on)}.mic.live .dot{background:currentColor;animation:p 1s infinite}@keyframes p{50%{opacity:.3}}
+.fb{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}.ln{display:flex;gap:8px}.dlg{display:flex;flex-direction:column;gap:10px}.bub{max-width:88%;align-self:flex-start;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}.bub.me{align-self:flex-end;background:var(--goodbg);border-color:transparent}.who{font-size:.85rem;color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:8px}.opts button{text-align:left}.opts button:disabled{opacity:1}.opts .right{background:var(--goodbg);border-color:var(--good);font-weight:700}.opts .bad{background:var(--badbg)}
+.goals{list-style:none}.goals li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.goals li:last-child{border:0}.tick{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.8rem}.goals .done .tick{background:var(--good);border-color:var(--good);color:var(--card)}.goals .now .tick{border-color:var(--accent)}.tasks .now{font-weight:700}.tasks li{padding:6px 0;border:0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;vertical-align:top;padding:8px 6px 8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{color:var(--muted);font-weight:400}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div><button class="small ghost" type="button" id="back" hidden>‹ Today</button><span class="brand">PARLA</span></div></header>
+<main><section id="v-home" hidden></section><section id="v-lessons" hidden></section><section id="v-progress" hidden></section><section id="v-profile" hidden></section><section id="v-session" hidden></section></main>
+<nav aria-label="Views" hidden><a href="#home" data-v="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Today</a><a href="#lessons" data-v="lessons"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4zM8 9h8M8 13h5"/></svg>Lessons</a><a href="#progress" data-v="progress"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a><a href="#profile" data-v="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</a></nav>
+<script>
+const VERSION = "1.0";
+const BLANK = { g: "m", from: "far away", city: "Roma", job: "a student" };
+/* ---------- about the learner ---------- */
+const COUNTRIES = [["Albania","dall'Albania","albanese"],["Argentina","dall'Argentina","argentino"],["Australia","dall'Australia","australiano"],["Austria","dall'Austria","austriaco"],["Belgium","dal Belgio","belga"],["Bosnia and Herzegovina","dalla Bosnia","bosniaco"],["Brazil","dal Brasile","brasiliano"],["Bulgaria","dalla Bulgaria","bulgaro"],["Canada","dal Canada","canadese"],["China","dalla Cina","cinese"],["Croatia","dalla Croazia","croato"],["Czechia","dalla Repubblica Ceca","ceco"],["Denmark","dalla Danimarca","danese"],["Finland","dalla Finlandia","finlandese"],["France","dalla Francia","francese"],["Germany","dalla Germania","tedesco"],["Greece","dalla Grecia","greco"],["Hungary","dall'Ungheria","ungherese"],["India","dall'India","indiano"],["Ireland","dall'Irlanda","irlandese"],["Japan","dal Giappone","giapponese"],["Kosovo","dal Kosovo","kosovaro"],["Mexico","dal Messico","messicano"],["Montenegro","dal Montenegro","montenegrino"],["Morocco","dal Marocco","marocchino"],["the Netherlands","dai Paesi Bassi","olandese"],["North Macedonia","dalla Macedonia del Nord","macedone"],["Norway","dalla Norvegia","norvegese"],["the Philippines","dalle Filippine","filippino"],["Poland","dalla Polonia","polacco"],["Portugal","dal Portogallo","portoghese"],["Romania","dalla Romania","rumeno"],["Serbia","dalla Serbia","serbo"],["Slovakia","dalla Slovacchia","slovacco"],["Slovenia","dalla Slovenia","sloveno"],["South Africa","dal Sudafrica","sudafricano"],["Spain","dalla Spagna","spagnolo"],["Sweden","dalla Svezia","svedese"],["Switzerland","dalla Svizzera","svizzero"],["Turkey","dalla Turchia","turco"],["Ukraine","dall'Ucraina","ucraino"],["the United Kingdom","dal Regno Unito","britannico"],["the United States","dagli Stati Uniti","americano"],["far away","da lontano",""]];
+const JOBS = [["an accountant","un contabile","una contabile"],["a consultant","un consulente","una consulente"],["a cook","un cuoco","una cuoca"],["a designer","un designer","una designer"],["a doctor","un medico","un medico"],["a driver","un autista","un'autista"],["an engineer","un ingegnere","un ingegnere"],["a lawyer","un avvocato","un'avvocata"],["a manager","un manager","una manager"],["a nurse","un infermiere","un'infermiera"],["an office worker","un impiegato","un'impiegata"],["a programmer","un programmatore","una programmatrice"],["retired","in pensione","in pensione"],["a sales assistant","un commesso","una commessa"],["self-employed","un libero professionista","una libera professionista"],["a student","uno studente","una studentessa"],["a teacher","un insegnante","un'insegnante"],["a waiter","un cameriere","una cameriera"]];
+const CITIES = { zagreb: "Zagabria", split: "Spalato", rijeka: "Fiume", ljubljana: "Lubiana", belgrade: "Belgrado", london: "Londra", edinburgh: "Edimburgo", dublin: "Dublino", paris: "Parigi", nice: "Nizza", marseille: "Marsiglia", berlin: "Berlino", munich: "Monaco di Baviera", hamburg: "Amburgo", frankfurt: "Francoforte", cologne: "Colonia", prague: "Praga", warsaw: "Varsavia", lisbon: "Lisbona", barcelona: "Barcellona", seville: "Siviglia", athens: "Atene", geneva: "Ginevra", zurich: "Zurigo", brussels: "Bruxelles", stockholm: "Stoccolma", copenhagen: "Copenaghen", moscow: "Mosca", beijing: "Pechino" };
+function profile(p) {
+  const c = COUNTRIES.find(x => x[0] === p.from) || COUNTRIES[COUNTRIES.length - 1], j = JOBS.find(x => x[0] === p.job) || JOBS[0], f = p.g === "f", city = (p.city || "Roma").replace(/[^\p{L}' -]/gu, "").trim().slice(0, 30) || "Roma", job = j[f ? 2 : 1];
+  return { g: p.g, ex: f ? "Sara" : "Marco", lost: f ? "persa" : "perso", from: c[1], fromEn: c[0], fromKey: c[1].replace(/^(dall'|dalla |dalle |dal |dai |dagli |da )/, ""), adj: f ? c[2].replace(/o$/, "a") : c[2], city: CITIES[city.toLowerCase()] || city, cityEn: city, job, jobEn: j[0], jobBare: job.replace(/^(un'|una |uno |un )/, ""), jobKey: job.split(/[ ']/).pop() };
+}
+
+/* ---------- lessons ----------
+ ph: [Italian, English]   dlg: [speaker, Italian, English] (speaker "Tu" is the learner)
+ quiz: [question, right, wrong, wrong]   say: [English, accepted Italian...]
+ rp(): a role-play with details that change every time
+ slot: sl(task, their line, its English, hint, needed word groups ("a|b" = either), clashing words) */
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const sl = (task, ask, askEn, hint, need, ban = []) => ({ task, ask, askEn, hint, need, ban, done: false });
+const N_IT = ["zero","uno","due","tre","quattro","cinque","sei","sette","otto","nove","dieci","undici","dodici"];
+const others = (all, keep) => all.filter(x => !keep.includes(x));
+const HOURS = [[7,"sette","diciannove"],[8,"otto","venti"],[9,"nove","ventuno"],[10,"dieci","ventidue"]];
+const sPeople = () => { const n = pick([2,3,4,5,6]), w = N_IT[n]; return { ...sl(`Say how many: ${n} people`, "Per quante persone?", "For how many people?", `Per ${w} persone`, [w], others(N_IT.slice(1), [w])), full: [`per ${w}`, `siamo in ${w}`, `${w} persone`] }; };
+const sTime = () => { const [h, a, b] = pick(HOURS), half = Math.random() < .4; return { ...sl(`Say the time: ${h}${half ? ":30" : ""} in the evening`, "A che ora?", "At what time?", `Alle ${a}${half ? " e mezza" : ""}`, half ? [`${a}|${b}`, "mezza|mezzo|trenta"] : [`${a}|${b}`], [...others(HOURS.flatMap(x => [x[1], x[2]]), [a, b]), ...(half ? [] : ["mezza","mezzo","trenta"])]), full: half ? [`alle ${a} e mezza`, `alle ${b} e trenta`] : [`alle ${a}`, `alle ${b}`], not: half ? [] : ["mezza","mezzo","trenta"] }; };
+const sPlace = () => Math.random() < .5 ? sl("Say you want to sit outside", "Dentro o fuori?", "Inside or outside?", "Fuori, per favore", ["fuori|aperto"], ["dentro","interno"]) : sl("Say you want to sit inside", "Dentro o fuori?", "Inside or outside?", "Dentro, per favore", ["dentro|interno"], ["fuori","aperto"]);
+const sDay = () => pick([
+  sl("Say it is for tonight", "Per quando?", "For when?", "Per stasera", ["stasera|questa sera|oggi"], ["domani","sabato"]),
+  sl("Say it is for tomorrow evening", "Per quando?", "For when?", "Per domani sera", ["domani"], ["stasera","oggi","sabato"]),
+  sl("Say it is for Saturday evening", "Per quando?", "For when?", "Per sabato sera", ["sabato"], ["stasera","oggi","domani"])]);
+const sName = (ask = "A che nome?", en = "Under what name?", hint = "A nome {N}") => sl("Give your name", ask, en, hint, ["{N}"]);
+const sDir = () => { const [a, b, x] = pick([["destra","sinistra","A destra, poi a sinistra."],["sinistra","destra","A sinistra, poi a destra."]]); const solo = Math.random() < .5;
+  return solo ? sl("Repeat the directions back to check them", `Vada sempre dritto, poi a ${a}. Ha capito?`, `Go straight on, then ${a === "destra" ? "right" : "left"}. Did you understand?`, `Dritto, poi a ${a}`, ["dritto|diritto", a], [b])
+  : { ...sl("Repeat the directions back, in the right order", `Prima a ${a}, poi a ${b}. Ha capito?`, `First ${a === "destra" ? "right" : "left"}, then ${b === "destra" ? "right" : "left"}. Did you understand?`, x.replace(".", ""), [a, b]), order: [a, b] }; };
+
+const buildL = P => [
+/* 1. Introduce yourself */
+{ b: 0, t: "Say hello and your name", can: "Greet someone, say your name and ask them to repeat", sound: ["c before e or i sounds like \"ch\". Piacere is pya-CHEH-reh.", "piacere, ciao"],
+  ph: [["Buongiorno","Good morning, good day"],["Buonasera","Good evening"],["Mi chiamo","My name is"],["Piacere","Nice to meet you"],["Grazie","Thank you"],["Non capisco","I don't understand"],["Può ripetere, per favore?","Can you repeat, please?"]],
+  dlg: [["Paola","Buongiorno! Come si chiama?","Good morning! What is your name?"],["Tu","Non capisco. Può ripetere, per favore?","I don't understand. Can you repeat, please?"],["Paola","Come si chiama?","What is your name?"],["Tu",`Mi chiamo ${P.ex}.`,`My name is ${P.ex}.`],["Paola",`Piacere, ${P.ex}. Io sono Paola.`,`Nice to meet you, ${P.ex}. I'm Paola.`],["Tu","Piacere. Grazie!","Nice to meet you. Thank you!"]],
+  quiz: [["What does the guest ask Paola to do?","Repeat the question","Speak English","Write her name"],["When does this happen?","In the daytime","Late in the evening","It is impossible to say"]],
+  say: [["Good evening.","Buonasera"],["Nice to meet you.","Piacere","Piacere di conoscerla"],["I don't understand.","Non capisco","Non ho capito"],["Can you repeat, please?","Può ripetere, per favore?","Può ripetere?"],["Good morning, thank you.","Buongiorno, grazie"]],
+  rp: () => ({ who: "Paola", scene: "You arrive at Paola's guest house.", open: [`Buongiorno, ${P.g === "f" ? "benvenuta" : "benvenuto"}!`,"Good morning, welcome!"], end: ["Benissimo, si accomodi!","Great, come in!"], slots: [
+    sl("Greet her back","Come sta?","How are you?","Buongiorno, bene grazie",["buongiorno|buonasera|salve|bene|ciao"]), sName("Come si chiama?","What is your name?","Mi chiamo {N}"), sl("Say it is nice to meet her","Io sono Paola.","I'm Paola.","Piacere",["piacere"]), sl("Ask her to repeat","La colazione è dalle sette e trenta alle dieci.","Breakfast is from seven thirty to ten.","Può ripetere, per favore?",["ripetere|ripete|capisco|capito"])] }) },
+{ b: 0, t: "Where you are from", can: "Say where you come from, where you live and what you do", sound: ["Every vowel is pronounced in full. Buongiorno is bwon-JOR-no.", "Buongiorno, arrivederci"],
+  ph: [["Di dov'è?","Where are you from? (formal)"],[`Vengo ${P.from}`,`I come from ${P.fromEn}`],[`Abito a ${P.city}`,`I live in ${P.cityEn}`],[`Sono ${P.job}`,`I am ${P.jobEn}`],["E Lei?","And you? (formal)"],["Sono in vacanza","I am on holiday"],["Arrivederci","Goodbye"]],
+  dlg: [["Luca","Di dov'è?","Where are you from?"],["Tu",`Vengo ${P.from}. Abito a ${P.city}. E Lei?`,`I come from ${P.fromEn}. I live in ${P.cityEn}. And you?`],["Luca","Io sono di Bologna. È qui per lavoro?","I'm from Bologna. Are you here for work?"],["Tu","No, sono in vacanza.","No, I'm on holiday."],["Luca","Che bello! Arrivederci.","How nice! Goodbye."],["Tu","Arrivederci!","Goodbye!"]],
+  quiz: [["Where is Luca from?","Bologna","Milan","Rome"],["Why is the visitor in Italy?","On holiday","For work","To study"]],
+  say: [[`I come from ${P.fromEn}.`,`Vengo ${P.from}`,...(P.adj ? [`Sono ${P.adj}`] : [])],[`I live in ${P.cityEn}.`,`Abito a ${P.city}`,`Vivo a ${P.city}`],["I am on holiday.","Sono in vacanza"],["And you? (formal)","E Lei?"],[`I am ${P.jobEn}.`,`Sono ${P.job}`,`Sono ${P.jobBare}`]],
+  rp: () => ({ who: "Luca", scene: "You chat with Luca, who sits next to you on the train.", open: ["Buongiorno!","Good morning!"], end: ["Interessante! Buon viaggio!","Interesting! Have a good trip!"], slots: [
+    sl(`Say you come from ${P.fromEn}`,"Di dov'è?","Where are you from?",`Vengo ${P.from}`,[P.fromKey + (P.adj ? "|" + P.adj : "")]), sl(`Say you live in ${P.cityEn}`,"E dove abita?","And where do you live?",`Abito a ${P.city}`,[P.city + "|" + P.cityEn]), ...(Math.random() < .5 ? [sl(`Say you are ${P.jobEn}`,"Che lavoro fa?","What do you do for work?",`Sono ${P.job}`,[P.jobKey])] : [sl("Say you are on holiday","È qui per lavoro?","Are you here for work?","No, sono in vacanza",["vacanza"])]), sl("Ask him the same: and you?","Ah, bene!","Ah, good!","E Lei?",["e lei|e tu|di dove"])] }) },
+{ b: 0, t: "What you like", can: "Talk about cooking, wine and travel, and ask people to slow down", sound: ["gl before i is like \"lli\" in million. Voglio, meglio.", "voglio, meglio"],
+  ph: [["Mi piace cucinare","I like cooking"],["Mi piace il vino rosso","I like red wine"],["Mi piace viaggiare","I like travelling"],["Non mi piace","I don't like it"],["Parlo un po' di italiano","I speak a little Italian"],["Più lentamente, per favore","More slowly, please"]],
+  dlg: [["Anna","Parla italiano?","Do you speak Italian?"],["Tu","Parlo un po' di italiano. Più lentamente, per favore.","I speak a little Italian. More slowly, please."],["Anna","Certo! Le piace la cucina italiana?","Of course! Do you like Italian food?"],["Tu","Sì! Mi piace cucinare. E mi piace il vino rosso.","Yes! I like cooking. And I like red wine."],["Anna","Anche a me!","Me too!"]],
+  quiz: [["What does the visitor ask Anna to do?","Speak more slowly","Speak louder","Speak English"],["What does the visitor like to drink?","Red wine","White wine","Beer"]],
+  say: [["I like cooking.","Mi piace cucinare"],["I speak a little Italian.","Parlo un po' di italiano","Parlo un po' italiano","Parlo un poco di italiano"],["More slowly, please.","Più lentamente, per favore","Più piano, per favore"],["I like red wine.","Mi piace il vino rosso"],["I like travelling.","Mi piace viaggiare"]],
+  rp: () => { const w = pick([["red","rosso","bianco"],["white","bianco","rosso"]]); return { who: "Anna", scene: "You meet Anna at a cooking class.", open: ["Ciao, io sono Anna.","Hi, I'm Anna."], end: ["Che bello, cuciniamo insieme!","Lovely, let's cook together!"], slots: [
+    sl("Say you speak a little Italian","Parla italiano?","Do you speak Italian?","Parlo un po' di italiano",["un po|poco"]), sl("Ask her to go more slowly","Benissimo, allora oggi prepariamo i tortellini.","Great, so today we're making tortellini.","Più lentamente, per favore",["lentamente|piano|lento"]), sl(`Say you like ${pick(["cooking"])}`,"Che cosa le piace fare?","What do you like to do?","Mi piace cucinare",["cucinare|cucina"]), sl(`Say you like ${w[0]} wine`,"E il vino?","And wine?",`Mi piace il vino ${w[1]}`,[w[1]],[w[2]])] }; } },
+/* 2. Book a table */
+{ b: 1, t: "A table for how many", can: "Ask for a table for any number up to six", sound: ["Double consonants are held longer. Otto is not \"oto\".", "otto, sette, quattro"],
+  ph: [["Vorrei un tavolo","I would like a table"],["Per due persone","For two people"],["Uno, due, tre","One, two, three"],["Quattro, cinque, sei","Four, five, six"],["Siamo in tre","There are three of us"],["Avete un tavolo libero?","Do you have a free table?"]],
+  dlg: [["Cameriere","Buonasera!","Good evening!"],["Tu","Buonasera. Avete un tavolo libero?","Good evening. Do you have a free table?"],["Cameriere","Per quante persone?","For how many people?"],["Tu","Siamo in cinque.","There are five of us."],["Cameriere","Un momento... sì, prego!","One moment... yes, this way!"]],
+  quiz: [["How many people are there?","Five","Four","Six"],["Is there a table?","Yes, after a moment","No","Only outside"]],
+  say: [["I would like a table.","Vorrei un tavolo"],["For four people.","Per quattro persone","Per quattro"],["There are three of us.","Siamo in tre","Siamo tre"],["For two people, please.","Per due persone, per favore","Per due, per favore"],["Do you have a free table?","Avete un tavolo libero?","C'è un tavolo libero?"]],
+  rp: () => ({ who: "Cameriere", scene: "You walk into a trattoria without a booking.", open: ["Buonasera!","Good evening!"], end: ["Perfetto, prego, seguitemi.","Perfect, please follow me."], slots: [sl("Ask for a table","Mi dica.","How can I help?","Vorrei un tavolo",["tavolo"]), sPeople(), sPlace()] }) },
+{ b: 1, t: "What day and time", can: "Say when you want to come", sound: ["ch is a hard k. A che ora is ah keh OH-rah.", "a che ora"],
+  ph: [["A che ora?","At what time?"],["Alle otto","At eight"],["Alle nove e mezza","At half past nine"],["Stasera","Tonight"],["Domani sera","Tomorrow evening"],["Sabato sera","Saturday evening"],["Sette, otto, nove, dieci","Seven, eight, nine, ten"]],
+  dlg: [["Tu","Vorrei un tavolo per domani sera.","I would like a table for tomorrow evening."],["Cameriera","A che ora?","At what time?"],["Tu","Alle otto e mezza.","At half past eight."],["Cameriera","Alle otto e mezza no, mi dispiace. Alle nove?","Not at half past eight, I'm sorry. At nine?"],["Tu","Alle nove va bene.","Nine is fine."]],
+  quiz: [["What time is the table in the end?","Nine","Half past eight","Eight"],["Which day is it for?","Tomorrow","Tonight","Saturday"]],
+  say: [["At eight.","Alle otto","Alle venti"],["For tomorrow evening.","Per domani sera","Domani sera"],["At half past nine.","Alle nove e mezza","Alle nove e trenta"],["For Saturday evening, at ten.","Per sabato sera, alle dieci","Sabato sera alle dieci"],["For tonight, at seven.","Per stasera, alle sette","Stasera alle sette"]],
+  rp: () => ({ who: "Cameriera", scene: "You stop by a restaurant to book for later.", open: ["Buongiorno!","Good morning!"], end: ["Va bene, a presto!","All right, see you soon!"], slots: [sl("Say you would like a table","Mi dica.","How can I help?","Vorrei un tavolo",["tavolo|prenotare"]), sDay(), sTime(), sPeople()] }) },
+{ b: 1, t: "Book by phone", can: "Book a table over the phone", sound: ["Stress falls before the end. Prenotare is preh-no-TAH-reh.", "prenotare"],
+  ph: [["Pronto","Hello (on the phone)"],["Vorrei prenotare un tavolo","I would like to book a table"],["A che nome?","Under what name?"],["A nome Rossi","Under the name Rossi"],["Dentro o fuori?","Inside or outside?"],["Fuori, per favore","Outside, please"],["Va bene","All right, OK"]],
+  dlg: [["Gino","Pronto, Trattoria da Gino.","Hello, Trattoria da Gino."],["Tu","Buonasera. Vorrei prenotare un tavolo per stasera.","Good evening. I would like to book a table for tonight."],["Gino","Per quante persone?","For how many people?"],["Tu","Per due persone, alle otto.","For two people, at eight."],["Gino","Dentro o fuori?","Inside or outside?"],["Tu","Fuori, per favore.","Outside, please."],["Gino","Va bene. A che nome?","All right. Under what name?"],["Tu","A nome Rossi.","Under the name Rossi."],["Gino","Perfetto, a stasera!","Perfect, see you tonight!"]],
+  quiz: [["What time is the booking?","Eight","Seven","Nine"],["Where will they sit?","Outside","Inside","At the bar"]],
+  say: [["I would like to book a table for tonight.","Vorrei prenotare un tavolo per stasera"],["For two people, at eight.","Per due persone, alle otto","Per due, alle otto"],["Outside, please.","Fuori, per favore","All'aperto, per favore"],["I would like to book a table for tomorrow evening.","Vorrei prenotare un tavolo per domani sera"],["Inside, please.","Dentro, per favore","All'interno, per favore"]],
+  rp: () => ({ who: "Gino", scene: "You phone Trattoria da Gino.", open: ["Pronto, Trattoria da Gino.","Hello, Trattoria da Gino."], end: ["Perfetto, è prenotato. A presto!","Perfect, it's booked. See you soon!"], slots: [sl("Say you want to book a table","Mi dica.","How can I help?","Vorrei prenotare un tavolo",["prenotare|prenotazione"]), sDay(), sPeople(), sTime(), sPlace(), sName()] }) },
+{ b: 1, t: "When plans change", can: "Handle a full restaurant, change or cancel a booking", sound: ["c before e is \"ch\". Mi dispiace is mee dee-SPYAH-cheh.", "mi dispiace"],
+  ph: [["Siamo al completo","We are fully booked"],["Mi dispiace","I'm sorry"],["Ho una prenotazione","I have a booking"],["Vorrei cambiare la prenotazione","I would like to change the booking"],["Vorrei cancellare la prenotazione","I would like to cancel the booking"],["Siamo in ritardo","We are running late"],["Alle nove va bene","Nine o'clock is fine"]],
+  dlg: [["Gino","Trattoria da Gino, buonasera.","Trattoria da Gino, good evening."],["Tu","Buonasera. Vorrei cambiare la prenotazione.","Good evening. I would like to change the booking."],["Gino","Certo. Alle otto siamo al completo.","Of course. At eight we are fully booked."],["Tu","Alle nove va bene?","Is nine all right?"],["Gino","Sì, alle nove va bene.","Yes, nine is fine."]],
+  quiz: [["What is the problem at eight?","The restaurant is full","It is closed","The table is too small"],["What does the caller want?","To change a booking","To cancel","To book for the first time"]],
+  say: [["I would like to change the booking.","Vorrei cambiare la prenotazione"],["We are running late.","Siamo in ritardo"],["I would like to cancel the booking.","Vorrei cancellare la prenotazione","Vorrei annullare la prenotazione"],["I'm sorry.","Mi dispiace"],["I have a booking.","Ho una prenotazione"]],
+  rp: () => { const c = Math.random() < .6; return { who: "Gino", scene: c ? "Something came up. You phone to move your booking." : "Something came up. You phone to cancel your booking.", open: ["Pronto, Trattoria da Gino.","Hello, Trattoria da Gino."], end: c ? ["Fatto, tutto cambiato. A presto!","Done, all changed. See you soon!"] : ["Fatto. Alla prossima!","Done. Until next time!"], slots: c ? [sl("Say you want to change the booking","Mi dica.","How can I help?","Vorrei cambiare la prenotazione",["cambiare|spostare|modificare"],["cancellare"]), sName(), sTime(), sPeople()] : [sl("Say you want to cancel the booking","Mi dica.","How can I help?","Vorrei cancellare la prenotazione",["cancellare|annullare"],["cambiare"]), sName(), sl("Say you are sorry","Va bene, ho cancellato.","All right, I've cancelled it.","Mi dispiace, grazie",["dispiace|scusi|scusate"])] }; } },
+/* 3. Order and pay */
+{ b: 2, t: "Sit down and ask", can: "Arrive, ask for the menu and a recommendation", sound: ["gn is like \"ny\" in canyon. Bagno is BAH-nyo.", "bagno"],
+  ph: [["Ho una prenotazione a nome Rossi","I have a booking under Rossi"],["Il menù, per favore","The menu, please"],["Che cosa consiglia?","What do you recommend?"],["Un momento, per favore","One moment, please"],["Siamo pronti","We are ready"],["Dov'è il bagno?","Where is the bathroom?"]],
+  dlg: [["Cameriere","Buonasera, avete prenotato?","Good evening, have you booked?"],["Tu","Sì, ho una prenotazione a nome Rossi.","Yes, I have a booking under Rossi."],["Cameriere","Prego. Ecco il menù. Siete pronti?","This way. Here is the menu. Are you ready?"],["Tu","Un momento, per favore. Che cosa consiglia?","One moment, please. What do you recommend?"],["Cameriere","Oggi consiglio il pesce.","Today I recommend the fish."]],
+  quiz: [["What does the waiter recommend?","The fish","The meat","The pasta"],["Is the guest ready to order at first?","No","Yes","The waiter doesn't ask"]],
+  say: [["The menu, please.","Il menù, per favore"],["What do you recommend?","Che cosa consiglia?","Cosa consiglia?","Che cosa mi consiglia?","Cosa mi consiglia?"],["We are ready.","Siamo pronti"],["Where is the bathroom?","Dov'è il bagno?"],["One moment, please.","Un momento, per favore","Un attimo, per favore"]],
+  rp: () => ({ who: "Cameriere", scene: "You arrive at the restaurant where you booked.", open: ["Buonasera, benvenuti!","Good evening, welcome!"], end: ["Il bagno è in fondo a destra.","The bathroom is at the back on the right."], slots: [sl("Say you have a booking","Avete prenotato?","Have you booked?","Sì, ho una prenotazione",["prenotazione|prenotato"],["non"]), sName(), sl("Ask for the menu","Prego, ecco il tavolo.","Here is your table.","Il menù, per favore",["menu"]), sl("Ask what he recommends","Ecco a voi.","Here you are.","Che cosa consiglia?",["consiglia|consigli"]), sl("Ask where the bathroom is","Oggi consiglio il pesce. Altro?","Today I recommend the fish. Anything else?","Dov'è il bagno?",["bagno|toilette"])] }) },
+{ b: 2, t: "Order food", can: "Order a starter, a first course and a main", sound: ["gg before i is like j in jam. Formaggio is for-MAH-joh.", "formaggio, antipasto"],
+  ph: [["Come antipasto","As a starter"],["Come primo, le lasagne","As a first course, the lasagne"],["Come secondo, il pesce","As a main, the fish"],["Per me la carne","The meat for me"],["Prendo il risotto","I'll have the risotto"],["Senza formaggio","Without cheese"]],
+  dlg: [["Cameriera","Che cosa prendete?","What will you have?"],["Tu","Come primo, il risotto. Senza formaggio, per favore.","As a first course, the risotto. Without cheese, please."],["Cameriera","E come secondo?","And as a main?"],["Tu","Per me il pesce.","The fish for me."],["Cameriera","Ottima scelta!","Excellent choice!"]],
+  quiz: [["How should the risotto be?","Without cheese","With extra cheese","Without salt"],["What is the main course?","Fish","Meat","Lasagne"]],
+  say: [["As a main, the fish.","Come secondo, il pesce"],["Without cheese, please.","Senza formaggio, per favore"],["I'll have the risotto.","Prendo il risotto","Vorrei il risotto"],["The meat for me.","Per me la carne"],["As a first course, the lasagne.","Come primo, le lasagne"]],
+  rp: () => { const p = pick([["lasagne","le lasagne","lasagne|lasagna"],["risotto","il risotto","risotto"],["carbonara","la carbonara","carbonara"]]), s = pick([["fish","il pesce","pesce","carne"],["meat","la carne","carne","pesce"]]); return { who: "Cameriera", scene: "The waitress comes to take your order.", open: ["Buonasera!","Good evening!"], end: ["Perfetto, arriva subito!","Perfect, coming right up!"], slots: [
+    sl(`Order the ${p[0]} as a first course`,"Che cosa prende come primo?","What will you have as a first course?",`Come primo, ${p[1]}`,[p[2]]), sl("Say no cheese","Con formaggio?","With cheese?","Senza formaggio, per favore",["senza|no"],["con"]), sl(`Order the ${s[0]} as a main`,"E come secondo?","And as a main?",`Come secondo, ${s[1]}`,[s[2]],[s[3]])] }; } },
+{ b: 2, t: "Order wine and water", can: "Order the wine and water you actually want", sound: ["cchi keeps the hard k. Bicchiere is beek-KYEH-reh.", "bicchiere"],
+  ph: [["Un bicchiere di vino rosso","A glass of red wine"],["Una bottiglia di vino bianco","A bottle of white wine"],["Il vino della casa","The house wine"],["Acqua naturale","Still water"],["Acqua frizzante","Sparkling water"],["Secco o dolce?","Dry or sweet?"]],
+  dlg: [["Cameriere","E da bere?","And to drink?"],["Tu","Una bottiglia di vino bianco, per favore.","A bottle of white wine, please."],["Cameriere","Secco o dolce?","Dry or sweet?"],["Tu","Secco. E acqua frizzante.","Dry. And sparkling water."],["Cameriere","Subito!","Right away!"]],
+  quiz: [["What wine do they order?","A dry white","A sweet white","A dry red"],["Which water?","Sparkling","Still","Tap water"]],
+  say: [["A glass of red wine, please.","Un bicchiere di vino rosso, per favore"],["Still water, please.","Acqua naturale, per favore"],["A bottle of white wine.","Una bottiglia di vino bianco"],["The house wine, please.","Il vino della casa, per favore"],["Sparkling water, please.","Acqua frizzante, per favore","Acqua gassata, per favore"]],
+  rp: () => { const c = pick([["red","rosso","bianco"],["white","bianco","rosso"]]), q = pick([["glass","un bicchiere","bicchiere|calice","bottiglia"],["bottle","una bottiglia","bottiglia","bicchiere"]]), a = pick([["still","naturale","frizzante"],["sparkling","frizzante","naturale"]]); return { who: "Cameriere", scene: "You order drinks for the table.", open: ["Allora,","So,"], end: ["Benissimo, arrivo subito.","Great, I'll be right back."], slots: [
+    sl(`Order ${c[0]} wine`,"che cosa bevete?","what will you drink?",`Vorrei del vino ${c[1]}`,[c[1]],[c[2]]), sl(`Say you want a ${q[0]}`,"Un bicchiere o una bottiglia?","A glass or a bottle?",q[1],[q[2]],[q[3]]), sl(`Order ${a[0]} water`,"E l'acqua?","And the water?",`Acqua ${a[1]}, per favore`,[a[1] === "frizzante" ? "frizzante|gassata" : a[1]],[a[2]])] }; } },
+{ b: 2, t: "During the meal", can: "Ask for more, praise the food and fix a mistake", sound: ["Issimo makes a word stronger. Buono becomes buonissimo.", "buono, buonissimo"],
+  ph: [["È buonissimo","It is delicious"],["Ancora un po' di pane, per favore","A little more bread, please"],["Non ho ordinato questo","I didn't order this"],["Manca una forchetta","A fork is missing"],["Vorrei un dolce","I would like a dessert"],["Basta così, grazie","That's enough, thank you"]],
+  dlg: [["Cameriera","Ecco la carne.","Here is the meat."],["Tu","Scusi, non ho ordinato questo.","Excuse me, I didn't order this."],["Cameriera","Oh, mi dispiace! Ecco il pesce.","Oh, I'm sorry! Here is the fish."],["Tu","Grazie. È buonissimo!","Thank you. It's delicious!"],["Cameriera","Un dolce?","A dessert?"],["Tu","No, basta così, grazie.","No, that's enough, thank you."]],
+  quiz: [["What went wrong?","The wrong dish came","The food was cold","The bill was wrong"],["Do they have dessert?","No","Yes","They share one"]],
+  say: [["I didn't order this.","Non ho ordinato questo"],["It is delicious.","È buonissimo","È molto buono","È squisito"],["A little more bread, please.","Ancora un po' di pane, per favore","Ancora pane, per favore"],["I would like a dessert.","Vorrei un dolce"],["A fork is missing.","Manca una forchetta"]],
+  rp: () => { const d = Math.random() < .5; return { who: "Cameriera", scene: "The waitress brings a dish that isn't yours.", open: ["Ecco","Here is"], end: ["Va bene, grazie a voi!","All right, thank you!"], slots: [
+    sl("Say you didn't order this","la bistecca!","the steak!","Scusi, non ho ordinato questo",["non","ordinato"]), sl("Ask for more bread","Mi dispiace! Ecco il pesce. Serve altro?","I'm sorry! Here is the fish. Do you need anything else?","Ancora un po' di pane, per favore",["pane"]), sl("Say it is delicious","Ecco il pane. Com'è il pesce?","Here is the bread. How is the fish?","È buonissimo",["buonissimo|buono|squisito|ottimo"],["non"]), d ? sl("Say you would like a dessert","Un dolce?","A dessert?","Sì, vorrei un dolce",["si|dolce|vorrei"],["no","basta"]) : sl("Say that's enough, thank you","Un dolce?","A dessert?","No, basta così, grazie",["no|basta"],["si","vorrei"])] }; } },
+{ b: 2, t: "Ask for the bill and pay", can: "Get the bill, understand the price and pay", sound: ["qu is \"kw\". Quant'è is kwan-TEH.", "quant'è"],
+  ph: [["Il conto, per favore","The bill, please"],["Quant'è?","How much is it?"],["Posso pagare con la carta?","Can I pay by card?"],["In contanti","In cash"],["Paghiamo insieme","We are paying together"],["Conti separati, per favore","Separate bills, please"],["Venti, trenta, quaranta, cinquanta","Twenty, thirty, forty, fifty"]],
+  dlg: [["Tu","Il conto, per favore. Quant'è?","The bill, please. How much is it?"],["Cameriere","Sono quarantacinque euro.","That is forty-five euros."],["Tu","Posso pagare con la carta?","Can I pay by card?"],["Cameriere","Certo. Insieme o separati?","Of course. Together or separately?"],["Tu","Paghiamo insieme.","We're paying together."]],
+  quiz: [["How much is the bill?","45 euros","54 euros","35 euros"],["How do they pay?","Together, by card","Separately, by card","Together, in cash"]],
+  say: [["The bill, please.","Il conto, per favore"],["Can I pay by card?","Posso pagare con la carta?","Posso pagare con carta?"],["How much is it?","Quant'è?","Quanto costa?","Quanto è?"],["In cash.","In contanti","Contanti"],["Separate bills, please.","Conti separati, per favore","Conto separato, per favore"]],
+  rp: () => { const e = pick([23,35,42,58,64]), c = pick([["by card","Con la carta","carta|bancomat","contanti"],["in cash","In contanti","contanti","carta"]]), t = pick([["together","Paghiamo insieme","insieme","separati"],["separately","Conti separati","separati|separato|separatamente","insieme"]]); return { who: "Cameriere", scene: "You have finished eating.", open: ["Tutto bene?","Everything all right?"], end: ["Grazie mille, buona serata!","Thank you very much, have a good evening!"], slots: [
+    sl("Ask for the bill","Desidera altro?","Would you like anything else?","Il conto, per favore",["conto"]), sl("Repeat the price to check it",`Sono ${numWord(e)} euro.`,`That is ${e} euros.`,`${numWord(e)} euro`,[numWord(e)]), sl(`Say you pay ${c[0]}`,"Esatto. Come paga?","Exactly. How are you paying?",c[1],[c[2]],[c[3]]), sl(`Say you pay ${t[0]}`,"Insieme o separati?","Together or separately?",t[1],[t[2]],[t[3]])] }; } },
+/* 4. Directions */
+{ b: 3, t: "Ask where something is", can: "Ask for a place and find out if it is far", sound: ["sc before u is \"sk\". Scusi is SKOO-zee.", "scusi"],
+  ph: [["Scusi","Excuse me"],["Dov'è la stazione?","Where is the station?"],["C'è una farmacia qui vicino?","Is there a pharmacy near here?"],["Cerco il museo","I'm looking for the museum"],["È lontano?","Is it far?"],["A piedi","On foot"],["Cinque minuti","Five minutes"]],
+  dlg: [["Tu","Scusi, dov'è la stazione?","Excuse me, where is the station?"],["Signora","È vicino. Dieci minuti a piedi.","It's near. Ten minutes on foot."],["Tu","C'è una farmacia qui vicino?","Is there a pharmacy near here?"],["Signora","Sì, accanto alla stazione.","Yes, next to the station."],["Tu","Grazie mille!","Thank you very much!"]],
+  quiz: [["How long is the walk to the station?","Ten minutes","Five minutes","Twenty minutes"],["Where is the pharmacy?","Next to the station","Next to the museum","There isn't one"]],
+  say: [["Excuse me, where is the station?","Scusi, dov'è la stazione?"],["Is it far?","È lontano?","È lontana?"],["Is there a pharmacy near here?","C'è una farmacia qui vicino?"],["I'm looking for the museum.","Cerco il museo","Sto cercando il museo"],["On foot.","A piedi"]],
+  rp: () => { const p = pick([["station","la stazione","stazione"],["museum","il museo","museo"],["bathroom","il bagno","bagno"]]), q = pick([["pharmacy","una farmacia","farmacia"],["bar","un bar","bar"],["bank","una banca","banca"]]); return { who: "Signora", scene: "You stop a woman in the street.", open: ["Sì?","Yes?"], end: ["Prego, buona giornata!","You're welcome, have a good day!"], slots: [
+    sl(`Ask where the ${p[0]} is`,"Mi dica.","Go ahead.",`Scusi, dov'è ${p[1]}?`,[p[2]]), sl("Ask if it is far","È in centro.","It's in the centre.","È lontano?",["lontano|lontana|vicino|distante"]), sl(`Ask if there is a ${q[0]} nearby`,"No, cinque minuti a piedi.","No, five minutes on foot.",`C'è ${q[1]} qui vicino?`,[q[2]]), sl("Thank her","Sì, qui a destra.","Yes, just here on the right.","Grazie mille",["grazie"])] }; } },
+{ b: 3, t: "Follow directions", can: "Understand left, right and straight on, and repeat them back", sound: ["Mind the stress: DEH-stra for right, see-NEE-stra for left.", "destra, sinistra"],
+  ph: [["A destra","To the right"],["A sinistra","To the left"],["Sempre dritto","Straight on"],["Al semaforo","At the traffic light"],["In fondo alla strada","At the end of the street"],["Accanto alla chiesa","Next to the church"],["Poi","Then"]],
+  dlg: [["Tu","Scusi, dov'è il museo?","Excuse me, where is the museum?"],["Signore","Vada sempre dritto. Al semaforo, a sinistra.","Go straight on. At the traffic light, left."],["Tu","Dritto, poi a sinistra al semaforo?","Straight, then left at the traffic light?"],["Signore","Esatto. Il museo è accanto alla chiesa.","Exactly. The museum is next to the church."]],
+  quiz: [["What do you do at the traffic light?","Turn left","Turn right","Go straight on"],["What is the museum next to?","The church","The station","The traffic light"]],
+  say: [["Straight on, then to the right.","Sempre dritto, poi a destra","Dritto, poi a destra"],["At the traffic light, to the left.","Al semaforo, a sinistra","A sinistra al semaforo"],["Next to the church.","Accanto alla chiesa","Vicino alla chiesa"],["At the end of the street.","In fondo alla strada","Alla fine della strada"],["To the left, then to the right.","A sinistra, poi a destra"]],
+  rp: () => { const p = pick([["museum","il museo","museo"],["station","la stazione","stazione"],["church","la chiesa","chiesa"]]); return { who: "Signore", scene: "You ask a man for directions.", open: ["Buongiorno.","Good morning."], end: [`${P.g === "f" ? "Brava" : "Bravo"}! Arrivederci.`,"Well done! Goodbye."], slots: [sl(`Ask where the ${p[0]} is`,"Posso aiutarla?","Can I help you?",`Scusi, dov'è ${p[1]}?`,[p[2]]), sDir(), sl("Thank him","Esatto!","Exactly!","Grazie mille",["grazie"])] }; } },
+{ b: 3, t: "Take the train", can: "Buy a ticket and find the platform", sound: ["gli is like \"lyee\". Biglietto is bee-LYET-toh.", "biglietto"],
+  ph: [["Un biglietto per Roma","A ticket to Rome"],["Solo andata","One way"],["Andata e ritorno","Return, both ways"],["A che ora parte il treno?","What time does the train leave?"],["Da quale binario?","From which platform?"],["Il treno è in ritardo","The train is late"]],
+  dlg: [["Tu","Un biglietto per Firenze, per favore.","A ticket to Florence, please."],["Bigliettaia","Solo andata o andata e ritorno?","One way or return?"],["Tu","Andata e ritorno. A che ora parte il treno?","Return. What time does the train leave?"],["Bigliettaia","Alle dieci e trenta, dal binario quattro.","At ten thirty, from platform four."],["Tu","Grazie.","Thank you."]],
+  quiz: [["Which platform?","Four","Ten","Three"],["What ticket is it?","Return","One way","A day pass"]],
+  say: [["A ticket to Rome, please.","Un biglietto per Roma, per favore"],["Return.","Andata e ritorno"],["What time does the train leave?","A che ora parte il treno?"],["From which platform?","Da quale binario?","Da che binario?","Quale binario?"],["One way, please.","Solo andata, per favore"]],
+  rp: () => { const c = pick(["Roma","Firenze","Bologna","Venezia"]), r = Math.random() < .5; return { who: "Bigliettaia", scene: "You are at the ticket desk in the station.", open: ["Buongiorno.","Good morning."], end: ["Binario sei. Buon viaggio!","Platform six. Have a good trip!"], slots: [
+    sl(`Ask for a ticket to ${c}`,"Dove va?","Where are you going?",`Un biglietto per ${c}`,[c.toLowerCase()]), r ? sl("Say you want a return ticket","Solo andata o andata e ritorno?","One way or return?","Andata e ritorno",["ritorno"],["solo"]) : sl("Say you want one way only","Solo andata o andata e ritorno?","One way or return?","Solo andata",["solo|andata"],["ritorno"]), sl("Ask what time the train leaves","Ecco il biglietto.","Here is your ticket.","A che ora parte il treno?",["che ora|quando"]), sl("Ask which platform","Alle undici e quindici.","At eleven fifteen.","Da quale binario?",["binario"])] }; } },
+{ b: 3, t: "When you are lost", can: "Say you are lost, use a map and confirm the route", sound: ["Stress the last vowel when it has an accent. Può is pwoh.", "può, città"],
+  ph: [[`Mi sono ${P.lost}`,"I am lost"],["Può mostrarmi sulla mappa?","Can you show me on the map?"],["La prima strada a sinistra","The first street on the left"],["La seconda strada a destra","The second street on the right"],["Siamo qui","We are here"],["Grazie mille","Thank you very much"]],
+  dlg: [["Tu",`Scusi, mi sono ${P.lost}. Cerco l'albergo Aurora.`,"Excuse me, I'm lost. I'm looking for the hotel Aurora."],["Signora","Siamo qui. Prenda la seconda strada a destra.","We are here. Take the second street on the right."],["Tu","Può mostrarmi sulla mappa?","Can you show me on the map?"],["Signora","Certo, ecco.","Of course, here."],["Tu","Grazie mille!","Thank you very much!"]],
+  quiz: [["Which street should you take?","The second on the right","The first on the right","The second on the left"],["What are you looking for?","A hotel","A station","A restaurant"]],
+  say: [["Excuse me, I am lost.",`Scusi, mi sono ${P.lost}`],["Can you show me on the map?","Può mostrarmi sulla mappa?","Me lo può mostrare sulla mappa?"],["The first street on the left.","La prima strada a sinistra"],["The second street on the right.","La seconda strada a destra"],["Thank you very much.","Grazie mille","Molte grazie"]],
+  rp: () => { const o = pick([["prima","seconda","first"],["seconda","prima","second"]]), d = pick([["destra","sinistra","right"],["sinistra","destra","left"]]); return { who: "Signora", scene: "You are lost on the way to your hotel.", open: ["Buonasera,","Good evening,"], end: ["Ecco, siamo qui. Buona serata!","There, we are here. Have a good evening!"], slots: [
+    sl("Say you are lost","tutto bene?","is everything all right?",`Scusi, mi sono ${P.lost}`,["perso|persa"]), sl("Say you are looking for the hotel","Dove deve andare?","Where do you need to go?","Cerco l'albergo Aurora",["albergo|hotel|aurora"]), sl("Repeat the directions back to check them",`È la ${o[0]} strada a ${d[0]}. Ha capito?`,`It's the ${o[2]} street on the ${d[2]}. Did you understand?`,`La ${o[0]} strada a ${d[0]}`,[o[0], d[0]],[o[1], d[1]]), sl("Ask her to show you on the map",`${P.g === "f" ? "Brava" : "Bravo"}!`,"Well done!","Può mostrarmi sulla mappa?",["mappa|cartina"])] }; } }
+];
+const BLOCKS = [
+  { t: "Introduce yourself", w: [1, 2] }, { t: "Book a table", w: [3, 5] }, { t: "Order and pay", w: [6, 8] }, { t: "Ask for directions", w: [9, 11] }, { t: "Mix everything", w: [12, 13] }];
+let L = buildL(profile(BLANK));
+/* ---------- plan: 58 sessions in 78 study days, so 20 spare days ---------- */
+const PLAN = [];
+BLOCKS.forEach((b, bi) => {
+  L.forEach((l, li) => { if (l.b === bi) ["learn", "listen", "speak"].forEach(kind => PLAN.push({ kind, li, b: bi })); });
+  if (bi < 4) PLAN.push({ kind: "test", b: bi });
+  else { for (let i = 0; i < 5; i++) PLAN.push({ kind: "mix", b: 4, i }); PLAN.push({ kind: "final", b: 4 }); }
+});
+const KIND = { learn: "Learn", listen: "Listen and answer", speak: "Speak without help", test: "Spoken test", mix: "Mixed practice", final: "Final spoken test" };
+const titleOf = p => p.li !== undefined ? L[p.li].t : p.kind === "test" ? `Test: ${BLOCKS[p.b].t.toLowerCase()}` : p.kind === "final" ? "The final test: all five tasks" : `Mixed practice ${p.i + 1} of 5`;
+const canOf = p => p.li !== undefined ? L[p.li].can : p.kind === "test" ? "Do this task out loud with new details and no hints" : p.kind === "final" ? "Introduce yourself, book, order, pay and follow directions, with no hints" : "Handle two situations in a row, without knowing which";
+const STEPS = { learn: ["review", "new", "dialogue", "say", "role", "wrap"], listen: ["review", "catch", "say", "role", "wrap"], speak: ["review", "say", "role", "wrap"], mix: ["review", "catch", "role", "wrap"], test: ["role", "wrap"], final: ["role", "wrap"] };
+const STEP_NAME = { review: "Review", new: "New phrases", dialogue: "Listen", catch: "Quick listening", say: "Say it", role: "Conversation", wrap: "Result" };
+const NOHELP = ["speak", "test", "final"];
+const GAPS = [1, 3, 7, 14, 30];
+
+/* ---------- small helpers ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const dayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const toDate = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const addDays = (s, n) => { const d = toDate(s); d.setDate(d.getDate() + n); return dayStr(d); };
+const daysBetween = (a, b) => Math.round((toDate(b) - toDate(a)) / 864e5);
+const nice = s => toDate(s).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const myName = () => (S.name || "Marco").trim();
+const withName = s => s.replaceAll("{N}", myName());
+
+/* ---------- checking answers ---------- */
+function numWord(n) { if (n <= 12) return N_IT[n]; const teen = ["tredici","quattordici","quindici","sedici","diciassette","diciotto","diciannove"]; if (n < 20) return teen[n - 13];
+  const t = { 2: "venti", 3: "trenta", 4: "quaranta", 5: "cinquanta", 6: "sessanta", 7: "settanta", 8: "ottanta", 9: "novanta" }[Math.floor(n / 10)], u = n % 10; if (!t) return String(n); if (!u) return t; return (u === 1 || u === 8 ? t.slice(0, -1) : t) + N_IT[u]; }
+/* speech recognition writes "alle 8" or "20:30", so digits become words */
+const plain = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/(\d)[:.](\d\d)/g, "$1 $2").replace(/\b00\b/g, " ").replace(/\d+/g, d => ` ${+d < 100 ? numWord(+d) : d} `).replace(/[^a-z0-9]+/g, " ").trim();
+function lev(a, b) { let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; }
+/* words that change the meaning: a near miss on these is a wrong answer, not a typo */
+const KEY = new Set(["uno","due","tre","quattro","cinque","sei","sette","otto","nove","dieci","undici","dodici","diciannove","venti","ventuno","ventidue","trenta","quaranta","cinquanta","mezza","dentro","fuori","aperto","interno","destra","sinistra","dritto","stasera","domani","sabato","oggi","rosso","bianco","naturale","frizzante","secco","dolce","non","senza","con","solo","andata","ritorno","prima","seconda","carta","contanti","insieme","separati","pesce","carne","cambiare","cancellare","lontano","vicino","buongiorno","buonasera","bicchiere","bottiglia"]);
+const near = (w, r) => w === r || (r.length >= 4 && !(KEY.has(w)) && lev(w, r) <= 1);
+function compare(ref, ans) {
+  const r = plain(ref).split(" "), a = plain(ans).split(" ").filter(Boolean);
+  if (r.join("") === a.join("")) return { v: "correct", score: 1, miss: [], typo: [] };
+  const left = [...a], miss = [], typo = []; const todo = [];
+  r.forEach(w => { const i = left.indexOf(w); if (i >= 0) left.splice(i, 1); else todo.push(w); });
+  todo.forEach(w => { const i = left.findIndex(x => near(x, w)); if (i >= 0) { typo.push([left[i], w]); left.splice(i, 1); } else miss.push(w); });
+  const clash = miss.some(w => KEY.has(w)) || left.some(w => KEY.has(w)); const share = miss.length / r.length;
+  const v = clash || share > .34 ? "wrong" : miss.length || typo.length || left.length > 2 ? "almost" : "correct";
+  const order = v === "correct" && a.filter(w => r.includes(w)).join(" ") !== r.join(" ");
+  return { v: order ? "almost" : v, score: 1 - share - typo.length * .05 - (clash ? .5 : 0) - left.length * .02, miss, typo, clash, order };
+}
+function localCheck(refs, ans) {
+  const all = refs.map(ref => ({ ref, ...compare(ref, ans) })).sort((x, y) => y.score - x.score), b = all.find(x => x.v === "correct") || all[0];
+  if (b.v === "correct") return { v: "correct", better: b.ref, fixes: [], clash: false };
+  const why = b.typo.length ? `Check the spelling or sound of "${b.typo[0][1]}".` : b.miss.length ? `Missing or different: ${b.miss.join(", ")}.` : b.order ? "Right words, different order." : "There are extra words here.";
+  return { v: b.v, better: b.ref, fixes: [{ said: ans, better: b.ref, why }], clash: all.every(x => x.clash) };
+}
+/* does a reply contain what the task asks for? */
+const hasWord = (txt, p) => { p = plain(p); if (` ${txt} `.includes(` ${p} `)) return true; return !p.includes(" ") && txt.split(" ").some(w => near(w, p)); };
+function fills(slot, text, current) {
+  const t = plain(text), need = slot.need.map(n => n.replace("{N}", plain(myName())));
+  if ((slot.not || []).some(p => hasWord(t, p))) return false;
+  if (slot.need[0] === "{N}") { const n = plain(myName()).split(" ")[0]; return t.split(" ").some(w => w === n || (n.length >= 4 && lev(w, n) <= (n.length >= 6 ? 2 : 1))); }
+  if (slot.order) { const p = slot.order.map(w => t.split(" ").indexOf(w)); return p[0] >= 0 && p[1] > p[0]; }
+  if (slot.full && slot.full.some(p => hasWord(t, p))) return true;
+  const ok = need.every(n => n.split("|").some(p => hasWord(t, p))) && !slot.ban.some(p => ` ${t} `.includes(` ${p} `));
+  return ok && (current || !slot.full);
+}
+const RESCUE = ["non capisco", "non ho capito", "ripetere", "ripete", "lentamente", "piu piano"];
+
+/* ---------- saved progress ---------- */
+const KEY2 = "parla-v2", SKEY = "parla-v2-session";
+const fresh = (epoch = 0) => ({ v: 2, epoch, savedAt: 0, name: "", minutes: 20, start: null, prof: null, pos: 0, secs: 0, cards: {}, log: [], errors: [], passed: {} });
+let S = loadLocal(); const applyProf = () => { L = buildL(profile(S.prof || BLANK)); }; applyProf();
+function loadLocal() {
+  try { const s = JSON.parse(localStorage.getItem(KEY2)); if (s && s.v === 2) return { ...fresh(), ...s }; } catch (e) {}
+  return fresh();
+}
+let saveFailed = false;
+function save() { S.savedAt = Date.now(); try { localStorage.setItem(KEY2, JSON.stringify(S)); saveFailed = false; } catch (e) { saveFailed = true; } }
+const storeNote = () => saveFailed ? "Your progress could not be saved on this device. Make a backup code in Profile now." : "Progress is saved on this device only. Make a backup code in Profile now and then.";
+
+/* cards */
+const addCard = (it, en) => { if (!S.cards[it]) S.cards[it] = { en, due: addDays(dayStr(), 1), step: 0, seen: 0, ok: 0 }; };
+function gradeCard(it, v) { const c = S.cards[it]; if (!c) return; c.seen++; if (v === "correct") { c.ok++; c.step = Math.min(c.step + 1, GAPS.length - 1); c.due = addDays(dayStr(), GAPS[c.step]); } else { if (v === "wrong") c.step = 0; c.due = addDays(dayStr(), 1); } }
+const dueCards = () => Object.entries(S.cards).filter(([, c]) => c.due <= dayStr()).sort((a, b) => a[1].due < b[1].due ? -1 : 1);
+const missCard = (it, en) => { addCard(it, en); Object.assign(S.cards[it], { step: 0, due: addDays(dayStr(), 1) }); };
+
+/* time counts only while you are active: gaps over a minute are capped */
+let lastAct = 0; const tickTime = () => { const n = Date.now(); if (ses && !ses.saved && lastAct) ses.secs += Math.min(60, (n - lastAct) / 1000); lastAct = n; };
+["pointerdown", "keydown"].forEach(x => addEventListener(x, tickTime, true));
+
+/* ---------- voice out ---------- */
+let itVoice = null; const hasSyn = "speechSynthesis" in window;
+const findVoice = () => { try { itVoice = speechSynthesis.getVoices().find(v => /^it/i.test(v.lang)) || null; } catch (e) {} };
+if (hasSyn) { findVoice(); try { speechSynthesis.addEventListener("voiceschanged", findVoice); } catch (e) {} }
+function speak(lines, rate = .9) {
+  lines = Array.isArray(lines) ? lines : [lines];
+  if (!hasSyn) return;
+  try { speechSynthesis.cancel(); lines.forEach((text, i) => { const u = new SpeechSynthesisUtterance(text); u.lang = "it-IT"; if (itVoice) u.voice = itVoice; u.rate = rate; if (lines.length > 1) u.pitch = i % 2 ? .85 : 1.1; speechSynthesis.speak(u); }); } catch (e) {}
+}
+const ear = (text, label = "Listen", rate = .9) => `<button class="small ghost" type="button" data-say="${esc(JSON.stringify(text))}" data-rate="${rate}">${label}</button>`;
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) speak(JSON.parse(b.dataset.say), +b.dataset.rate); });
+
+/* ---------- voice in ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let micFails = 0, rec = null;
+const micOK = () => !!SR && micFails < 2;
+const answerRow = (id, ph, btn = "Check") => `<div class="voicebox"><input type="text" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" lang="it" placeholder="${esc(ph)}" aria-label="${esc(ph)}">${micOK() ? `<button class="mic" type="button" id="${id}-mic"><span class="dot"></span><span>Speak</span></button>` : ""}<button type="button" class="${btn === "Send" ? "primary" : ""}" id="${id}-go">${btn}</button></div><p class="note" id="${id}-note" hidden></p>`;
+function wireAnswer(id, go) {
+  const inp = $("#" + id), mic = $(`#${id}-mic`), note = $(`#${id}-note`); if (!inp) return; if (ses?.draft?.[id]) inp.value = ses.draft[id];
+  inp.addEventListener("input", () => { if (ses) { (ses.draft ||= {})[id] = inp.value; keepSes(); } if (!inp.value) delete inp.dataset.voice; });
+  const run = () => { const v = inp.value.trim(); if (!v) { inp.focus(); return; } if (ses?.draft) delete ses.draft[id]; go(v, inp.dataset.voice === "1"); };
+  $(`#${id}-go`).onclick = run; inp.onkeydown = e => { if (e.key === "Enter") run(); };
+  if (!mic) return; const say = t => { note.hidden = !t; note.textContent = t; };
+  mic.onclick = () => {
+    if (rec) { rec.stop(); return; } try { speechSynthesis.cancel(); } catch (e) {} say("");
+    const r = new SR(); rec = r; r.lang = "it-IT"; r.interimResults = true; r.maxAlternatives = 1;
+    r.onresult = ev => { micFails = 0; inp.value = ev.results[ev.results.length - 1][0].transcript.trim(); inp.dataset.voice = "1"; };
+    r.onerror = ev => { if (["not-allowed", "service-not-allowed", "audio-capture"].includes(ev.error)) { micFails++; say("The microphone is blocked. Allow it for PARLA in Chrome's site settings, then try again. You can also type your answer."); if (!micOK()) mic.remove(); }
+      else if (ev.error === "no-speech") say("I didn't hear anything. Tap Speak and try again."); else if (ev.error === "network") say("Speech recognition needs an internet connection."); else if (ev.error !== "aborted") say("Speech didn't work this time. Try again or type."); };
+    r.onend = () => { rec = null; tickTime(); if (mic.isConnected) { mic.classList.remove("live"); mic.lastElementChild.textContent = inp.value ? "Again" : "Speak"; } };
+    try { r.start(); mic.classList.add("live"); mic.lastElementChild.textContent = "Listening"; } catch (e) { rec = null; say("Speech didn't start. Try again or type."); }
+  };
+}
+
+/* ---------- feedback ---------- */
+const fixHTML = f => `<div class="ln"><span>❌</span><span>${esc(f.said)}</span></div><div class="ln"><span>✅</span><b lang="it">${esc(f.better)}</b></div><div class="ln"><span>💡</span><span>${esc(f.why)}</span></div>`;
+const resHTML = (r, extra = "") => `<div class="fb ${r.v}" role="status"><strong>${{ correct: "Correct.", almost: "Almost.", wrong: "Not yet." }[r.v]}</strong>${r.v === "correct" ? "" : r.fixes.length ? r.fixes.map(fixHTML).join("") : `<div class="ln"><span>✅</span><b lang="it">${esc(r.better)}</b></div>`}${extra}<div class="row">${ear(r.better)}</div></div>`;
+const logFix = f => { S.errors.push({ d: dayStr(), said: f.said, better: f.better, why: f.why }); S.errors = S.errors.slice(-60); };
+
+/* ---------- pace ---------- */
+const ENDS = BLOCKS.map((b, i) => [b.w[1] * 7, PLAN.filter(p => p.b <= i).length]);
+function expectedAt(day) { let d0 = 0, p0 = 0; for (const [d, p] of ENDS) { if (day <= d) return p0 + (p - p0) * (day - d0) / (d - d0); d0 = d; p0 = p; } return PLAN.length; }
+function pace() { if (!S.start) return null; const day = daysBetween(S.start, dayStr()); const diff = S.pos - Math.floor(expectedAt(day)); return { day, week: Math.min(13, Math.floor(day / 7) + 1), diff, end: addDays(S.start, 91) }; }
+const paceText = p => S.pos >= PLAN.length ? "Plan finished" : p.diff >= 1 ? `${p.diff} session${p.diff > 1 ? "s" : ""} ahead` : p.diff <= -2 ? `${-p.diff} sessions behind` : "On pace";
+
+/* ---------- views ---------- */
+const trackHTML = () => `<ol class="track">${BLOCKS.map((b, i) => { const all = PLAN.filter(p => p.b === i).length, before = PLAN.filter(p => p.b < i).length, d = Math.max(0, Math.min(all, S.pos - before)), now = d < all && S.pos >= before; return `<li class="${d === all ? "done" : now ? "now" : ""}"><span class="wk">Weeks ${b.w[0]} to ${b.w[1]}</span><b>${b.t}</b><span class="bar"><i style="width:${d / all * 100}%"></i></span><span class="ct">${d === all ? "Done" : `${d}/${all}`}</span></li>`; }).join("")}</ol>`;
+function renderHome() {
+  if (!S.prof && !S.start && !wiz) { startWiz(); return; }
+  const p = PLAN[S.pos], due = dueCards().length, pc = pace(), today = S.log.filter(l => l.d === dayStr()), h = new Date().getHours(), live = loadSes();
+  const week = S.log.filter(l => daysBetween(l.d, dayStr()) < 7).map(l => l.d); const days = new Set(week).size;
+  $("#v-home").innerHTML = `
+    <div><p class="hello" lang="it">${h < 17 ? "Buongiorno" : "Buonasera"}${S.name ? ", " + esc(S.name) : ""}</p><h1>${pc ? `Week ${pc.week} of 13` : "Speak the basics in 13 weeks"}</h1></div>
+    ${p ? `<div class="hero"><p class="sub">${KIND[p.kind]} · session ${S.pos + 1} of ${PLAN.length}</p><p class="goal">${esc(titleOf(p))}</p><p>${esc(canOf(p))}.</p><button class="primary" type="button" id="start">${live && !live.free ? "Continue session" : today.length ? "Do the next session" : "Start today's session"}</button></div>`
+      : `<div class="hero"><p class="goal">You finished the 13-week plan</p><p>Keep it alive with mixed practice and reviews.</p><button class="primary" type="button" id="start">Mixed practice</button></div>`}
+    <div class="stats"><div class="stat"><b>${due}</b><span>phrases to review</span></div><div class="stat"><b>${days}/6</b><span>study days in the last week</span></div><div class="stat"><b>${(S.secs / 3600).toFixed(1)}</b><span>hours practised</span></div></div>
+    <div class="card stack"><div class="spread"><h2>Your 13 weeks</h2>${pc ? `<span class="chip ${pc.diff <= -2 ? "almost" : "correct"}">${paceText(pc)}</span>` : ""}</div>${trackHTML()}
+      <p class="note">${pc ? `The final test is planned for around ${nice(pc.end)}.` : "Your 13 weeks start with your first session."} After that, C1 is the long-term direction, with no date attached.</p></div>
+    ${!micOK() ? `<p class="fb almost">Speaking isn't available right now, so you would type. PARLA needs Chrome and a working microphone to hear you.</p>` : ""}
+    <p class="note" id="store">${storeNote()}</p>`;
+  $("#start").onclick = () => { const l = loadSes(); if (l && !l.free) ses = l; else newSes(PLAN[S.pos] || { kind: "mix", b: 4, i: 0 }, !PLAN[S.pos]); go("session"); };
+}
+function renderLessons() {
+  $("#v-lessons").innerHTML = `<div><h1>Lessons</h1><p class="note">Practise any lesson again. It doesn't change your 13-week plan.</p></div>${BLOCKS.slice(0, 4).map((b, bi) => `<div class="card stack"><h2>${b.t}</h2><ul class="goals">${L.map((l, i) => { if (l.b !== bi) return ""; const at = PLAN.findIndex(p => p.li === i && p.kind === "speak"), first = at - 2, st = S.passed[i] ? "done" : S.pos >= first && S.pos <= at ? "now" : ""; return `<li class="${st}"><span class="tick">${S.passed[i] ? "✓" : ""}</span><span><b>${esc(l.t)}</b><br><span class="note">${S.passed[i] === "voice" ? "Done out loud without help" : S.passed[i] ? "Done without help, by typing" : esc(l.can)}</span></span><button class="small ghost" type="button" data-pr="${i}">Practise</button></li>`; }).join("")}</ul></div>`).join("")}`;
+  document.querySelectorAll("[data-pr]").forEach(b => b.onclick = () => { const i = +b.dataset.pr; newSes({ kind: S.passed[i] ? "speak" : "learn", li: i, b: L[i].b }, true); go("session"); });
+}
+function renderProgress() {
+  const cards = Object.entries(S.cards).sort((a, b) => a[1].due < b[1].due ? -1 : 1), t = dayStr();
+  $("#v-progress").innerHTML = `<h1>Progress</h1>
+    <div class="card stack"><h2>Reviews</h2>${cards.length ? `<p class="note">Right answers come back after 3, 7, 14 and 30 days. Missed ones come back tomorrow.</p><table><thead><tr><th>Italian</th><th>English</th><th>Next</th></tr></thead><tbody>${cards.slice(0, 40).map(([it, c]) => `<tr><td lang="it"><b>${esc(it)}</b></td><td>${esc(c.en)}</td><td>${c.due <= t ? "Due" : c.due === addDays(t, 1) ? "Tomorrow" : nice(c.due).replace(/ \d+$/, "")}</td></tr>`).join("")}</tbody></table>${cards.length > 40 ? `<p class="note">And ${cards.length - 40} more, due later.</p>` : ""}` : `<p class="note">Phrases land here after your first session.</p>`}</div>
+    <div class="card stack"><h2>Corrections</h2>${S.errors.length ? `<table><thead><tr><th>You said</th><th>Better</th><th>Why</th></tr></thead><tbody>${S.errors.slice(-15).reverse().map(e => `<tr><td>${esc(e.said)}</td><td><b lang="it">${esc(e.better)}</b></td><td>${esc(e.why)}</td></tr>`).join("")}</tbody></table>` : `<p class="note">None yet.</p>`}<p class="note">Only the text is kept. PARLA never stores recordings.</p></div>`;
+}
+function renderProfile() {
+  const p = profile(S.prof || BLANK), cr = !!globalThis.crypto?.subtle;
+  $("#v-profile").innerHTML = `<h1>Profile</h1>
+    <div class="card stack"><h2>${esc(S.name || "You")}</h2><p lang="it">Vengo ${esc(p.from)}. Abito a ${esc(p.city)}. Sono ${esc(p.job)}.</p><p class="note">Your lessons use these answers.</p><button type="button" id="again">Run setup again</button></div>
+    <div class="card stack"><h2>Minutes a day</h2><div class="seg" role="group" aria-label="Minutes a day">${[10, 20, 30].map(m => `<button type="button" data-m="${m}" aria-pressed="${m === S.minutes}">${m}</button>`).join("")}</div><p class="note">More minutes means more reviews and a second conversation on speaking days.</p></div>
+    <div class="card stack"><h2>Backup</h2><p class="note">Copy a code and keep it somewhere safe. Paste it here to restore your progress or move to another phone.</p>
+      ${cr ? `<label for="bk-p">Password for the code (optional)</label><input type="password" id="bk-p" autocomplete="off"><p class="note">With a password the code is encrypted. If you forget the password, the code can't be opened.</p>` : ""}
+      <button type="button" id="bk-make">Make a backup code</button><textarea id="bk" rows="3" spellcheck="false" autocapitalize="off" aria-label="Backup code" placeholder="Your code appears here, or paste one to restore"></textarea><button type="button" id="bk-load">Restore from this code</button><p class="note" id="bk-n" role="status"></p></div>
+    <div class="card stack"><h2>Your data</h2><p class="note">Your answers, progress and corrections are stored only on this device. When you tap Speak, your browser's speech service turns your voice into text, and may send the audio to its own servers. PARLA itself never stores or sends recordings.</p><button class="ghost" type="button" id="reset">Delete my data</button><p class="note" id="reset-n"></p></div><p class="note">${storeNote()} Version ${VERSION}.</p>`;
+  $("#again").onclick = startWiz;
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { S.minutes = +b.dataset.m; save(); renderProfile(); });
+  const say = t => { $("#bk-n").textContent = t; }, pw = () => $("#bk-p")?.value || "";
+  $("#bk-make").onclick = async () => { const c = await makeCode(S, pw()); $("#bk").value = c; try { await navigator.clipboard.writeText(c); say("Copied. Keep it somewhere safe."); } catch (e) { $("#bk").select(); say("Select the code and copy it."); } };
+  let over = false; $("#bk-load").onclick = async () => { let d; try { d = await readCode($("#bk").value, pw()); } catch (e) { say(e.message === "password" ? "That password doesn't open this code." : "This isn't a complete PARLA code."); return; }
+    if (S.log.length && !over) { over = true; say("This replaces the progress on this device. Tap Restore again to confirm."); return; }
+    S = { ...fresh(), ...d, epoch: S.epoch + 1 }; ses = null; dropSes(); applyProf(); save(); renderProfile(); $("#bk-n").textContent = `Restored. Sessions so far: ${S.log.length}.`; };
+  let sure = false; $("#reset").onclick = () => { if (!sure) { sure = true; $("#reset").textContent = "Yes, delete everything"; $("#reset-n").textContent = "This can't be undone without a backup code."; return; }
+    S = fresh(S.epoch + 1); ses = null; applyProf(); try { [KEY2, SKEY].forEach(k => localStorage.removeItem(k)); } catch (e) {} startWiz(); };
+}
+
+/* ---------- backup code: AES-GCM with a password, plain without ---------- */
+const b64 = u => { let s = ""; u.forEach(x => { s += String.fromCharCode(x); }); return btoa(s); }, un64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const keyFor = async (pw, salt) => crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" }, await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]), { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+async function makeCode(data, pw) { const raw = new TextEncoder().encode(JSON.stringify(data)); if (!pw) return "PARLA1." + b64(raw); const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)); return `PARLA2.${b64(salt)}.${b64(iv)}.${b64(new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await keyFor(pw, salt), raw)))}`; }
+async function readCode(code, pw) {
+  const p = code.replace(/\s+/g, "").split("."); let raw; if (p[0] === "PARLA1") raw = un64(p[1]); else if (p[0] === "PARLA2" && p.length === 4) { const parts = p.slice(1).map(un64); try { raw = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: parts[1] }, await keyFor(pw, parts[0]), parts[2])); } catch (e) { throw new Error("password"); } } else throw new Error("code");
+  const d = JSON.parse(new TextDecoder().decode(raw)), arr = Array.isArray, obj = x => x && typeof x === "object" && !arr(x);
+  if (d.v !== 2 || !arr(d.log) || !arr(d.errors) || !obj(d.cards) || !obj(d.passed) || !Number.isInteger(d.pos) || d.pos < 0 || d.pos > PLAN.length) throw new Error("code"); return d;
+}
+
+/* ---------- setup, one question per screen ---------- */
+let wiz = null;
+function startWiz() { const p = S.prof || {}; wiz = { i: 0, name: S.name || "", minutes: S.minutes, g: p.g || "", from: p.from || "", city: p.city || "", job: p.job || "" }; renderWiz(); }
+function renderWiz() {
+  const text = (id, ph) => `<input type="text" id="wz" value="${esc(wiz[id])}" maxlength="30" autocomplete="off" placeholder="${ph}" aria-label="${ph}">`, drop = (id, list) => `<select id="wz" aria-label="Choose"><option value="">Choose</option>${list.map(x => `<option value="${esc(x[0])}" ${x[0] === wiz[id] ? "selected" : ""}>${esc(x[2])}</option>`).join("")}</select>`, big = (id, list) => `<div class="opts">${list.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${String(wiz[id]) === String(v)}">${t}</button>`).join("")}</div>`;
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const Q = [["name", "What's your first name?", "For introductions and bookings.", text("name", "First name")], ["g", "How should Italian refer to you?", "Some words change, such as perso and persa (lost).", big("g", [["m", "As a man (perso)"], ["f", "As a woman (persa)"]])], ["from", "Where do you come from?", "You'll learn to say it in Italian.", drop("from", COUNTRIES.map(c => [c[0], 0, c[0] === "far away" ? "Another country" : cap(c[0])]))], ["city", "Which city do you live in?", "Use its Italian name if you know it.", text("city", "City")], ["job", "What do you do?", "Pick the closest one.", drop("job", JOBS.map(j => [j[0], 0, cap(j[0].replace(/^an? /, ""))]))], ["minutes", "How many minutes a day?", "The plan is 6 days a week for 13 weeks.", big("minutes", [[10, "10 minutes"], [20, "20 minutes"], [30, "30 minutes"]])],
+    ["", "Answer out loud", "Tap Speak and allow the microphone when asked. If you can't talk, you can always type.", ""]];
+  const q = Q[wiz.i], lastQ = wiz.i === Q.length - 1, el = $("#v-home"); VIEWS.forEach(x => { $("#v-" + x).hidden = x !== "home"; }); shell("wizard");
+  el.innerHTML = `<div class="steps" role="img" aria-label="Question ${wiz.i + 1} of ${Q.length}">${Q.map((_, i) => `<i class="${i <= wiz.i ? "on" : ""}"></i>`).join("")}</div><div class="stack wz"><h1>${q[1]}</h1><p class="note">${q[2]}</p>${q[3]}<p class="note" id="wz-n" role="status"></p></div><div class="row"><button class="ghost" type="button" id="wz-b" ${wiz.i || S.prof ? "" : "hidden"}>${wiz.i ? "Back" : "Cancel"}</button><button class="primary" type="button" id="wz-go" style="flex:1">${lastQ ? "Start learning" : "Next"}</button></div>`; scrollTo(0, 0);
+  const inp = $("#wz"); el.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { wiz[q[0]] = q[0] === "minutes" ? +b.dataset.v : b.dataset.v; wiz.i++; renderWiz(); });
+  $("#wz-b").onclick = () => { if (wiz.i) { wiz.i--; renderWiz(); } else { wiz = null; route(); } };
+  $("#wz-go").onclick = () => { if (inp) wiz[q[0]] = inp.value.trim().slice(0, 30); if (q[0] && !wiz[q[0]] || q[0] === "city" && !/\p{L}/u.test(wiz.city) || q[0] === "name" && !/[a-z]/.test(plain(wiz.name))) { $("#wz-n").textContent = q[0] === "name" || q[0] === "city" ? "Please type it with Latin letters." : "Please choose one."; return; }
+    if (!lastQ) { wiz.i++; renderWiz(); return; } S.name = wiz.name; S.minutes = wiz.minutes; S.prof = { g: wiz.g, from: wiz.from, city: wiz.city, job: wiz.job }; wiz = null; ses = null; dropSes(); applyProf(); save(); go("home"); };
+  if (inp?.tagName === "INPUT") inp.onkeydown = e => { if (e.key === "Enter") $("#wz-go").click(); };
+}
+
+/* ---------- session ---------- */
+let ses = null;
+const keepSes = () => { try { if (ses) localStorage.setItem(SKEY, JSON.stringify(ses)); } catch (e) {} };
+const dropSes = () => { try { localStorage.removeItem(SKEY); } catch (e) {} };
+function loadSes() { if (ses) return ses.saved || ses.day !== dayStr() ? null : ses; try { const s = JSON.parse(localStorage.getItem(SKEY)); return s && !s.saved && s.day === dayStr() && (s.free || s.pos === S.pos) ? s : null; } catch (e) { return null; } }
+function makeRP(li) { const r = L[li].rp(); r.li = li; r.slots.forEach(s => { s.hint = withName(s.hint); }); r.turns = [{ w: 1, it: `${r.open[0]} ${r.slots[0].ask}`, en: `${r.open[1]} ${r.slots[0].askEn}` }]; return Object.assign(r, { fails: 0, helped: false, typed: 0, spoken: 0, done: false, quit: false }); }
+function newSes(p, free = false) {
+  const inB = b => L.map((l, i) => i).filter(i => L[i].b === b); let lis;
+  if (p.kind === "test") lis = shuffle(inB(p.b)).slice(0, 2); else if (p.kind === "mix") lis = shuffle(shuffle([0, 1, 2, 3]).slice(0, 2).map(b => pick(inB(b))));
+  else if (p.kind === "final") lis = [pick([0, 1, 2]), 5, pick([8, 9]), 11, pick([13, 15])]; else lis = p.kind === "speak" && S.minutes >= 30 ? [p.li, p.li] : [p.li];
+  const cap = { 10: 5, 20: 10, 30: 15 }[S.minutes] || 10, rev = dueCards().slice(0, cap).map(([it, c]) => ({ it, en: c.en }));
+  ses = { p, pos: S.pos, free, day: dayStr(), i: 0, secs: 0, rev, res: {}, rps: lis.map(makeRP), r: 0, miss: [], draft: {}, saved: false }; lastAct = Date.now();
+  ses.steps = STEPS[p.kind].filter(s => s !== "review" || rev.length);
+  if (p.li !== undefined) { const s = L[p.li].say; ses.say = p.kind === "learn" ? s.slice(0, 3) : p.kind === "listen" ? s.slice(2) : shuffle(s).slice(0, 4); }
+  if (ses.steps.includes("catch")) ses.ears = makeEars(p.li !== undefined ? [p.li] : lis);
+  keepSes();
+}
+function renderSession() {
+  if (!ses) ses = loadSes(); if (!ses) { if (!PLAN[S.pos]) { go("home"); return; } newSes(PLAN[S.pos]); } if (!lastAct) lastAct = Date.now();
+  const st = ses.steps[ses.i];
+  $("#v-session").innerHTML = `<div class="stack"><div class="spread"><b>${esc(titleOf(ses.p))}</b><span class="note">${STEP_NAME[st]}</span></div><div class="steps" role="img" aria-label="Step ${ses.i + 1} of ${ses.steps.length}">${ses.steps.map((_, i) => `<i class="${i <= ses.i ? "on" : ""}"></i>`).join("")}</div></div><div id="body" class="stack-lg"></div>`;
+  ({ review: stReview, new: stNew, dialogue: stDialogue, catch: stCatch, say: stSay, role: stRole, wrap: stWrap })[st]($("#body")); scrollTo(0, 0);
+}
+const next = () => { ses.i++; ses.draft = {}; keepSes(); renderSession(); };
+const nextBtn = (t = "Continue", off = false) => `<button class="primary wide" type="button" id="next" ${off ? "disabled" : ""}>${t}</button>`;
+
+/* one prompt at a time; only the first try counts */
+function prompts(b, key, title, intro, list, onFirst) {
+  const st = ses.res[key] ||= { i: 0, first: [], last: null };
+  const draw = () => {
+    if (st.i >= list.length) { const ok = st.first.filter(v => v === "correct").length; b.innerHTML = `<h1>${title}</h1><p>${ok} of ${list.length} right on the first try.</p>${nextBtn()}`; $("#next").onclick = next; return; }
+    const q = list[st.i], tried = st.first[st.i] !== undefined;
+    b.innerHTML = `<div><h1>${title}</h1><p class="note">${intro}</p></div><div class="card stack"><p class="note">${st.i + 1} of ${list.length}</p><p class="big">${esc(q.en)}</p>${answerRow(key, "Say it in Italian")}<div id="fb">${st.last ? resHTML(st.last, st.last.v === "correct" ? "" : `<span>Now say the better version.</span>`) : ""}</div></div>${tried ? nextBtn(st.i + 1 < list.length ? "Next phrase" : "Finish") : `<button class="ghost" type="button" id="dunno">I don't know this one</button>`}`;
+    const settle = r => { if (!tried) { st.first[st.i] = r.v; onFirst(q, r); if (r.v !== "correct") r.fixes.forEach(logFix); save(); } st.last = r; keepSes(); draw(); };
+    wireAnswer(key, v => settle(localCheck(q.refs, v)));
+    if (tried) $("#next").onclick = () => { st.i++; st.last = null; ses.draft = {}; keepSes(); draw(); }; else $("#dunno").onclick = () => settle({ v: "wrong", better: q.refs[0], fixes: [] });
+  };
+  draw();
+}
+const sayRefs = it => { const all = L.flatMap(l => l.say).find(s => s.slice(1).includes(it.replace(/[?.!]$/, "")) || s.slice(1).includes(it)); return all ? [it, ...all.slice(1)] : [it]; };
+const stReview = b => prompts(b, "review", "Review", "These are due today. Say each one before you look.", ses.rev.map(r => ({ ...r, refs: sayRefs(r.it) })), (q, r) => { gradeCard(q.it, r.v); if (r.v !== "correct") ses.miss.push([q.it, q.en]); });
+const stSay = b => prompts(b, "say", "Say it", "Use the phrases from this lesson.", ses.say.map(s => ({ en: s[0], it: s[1], refs: s.slice(1) })), (q, r) => { if (r.v !== "correct") { missCard(q.it, q.en); ses.miss.push([q.it, q.en]); } });
+
+function stNew(b) {
+  const l = L[ses.p.li]; l.ph.forEach(([it, en]) => addCard(it, en)); save();
+  b.innerHTML = `<div><h1>${l.ph.length} new phrases</h1><p class="note">Listen, then say each one out loud twice.</p></div><div class="items">${l.ph.map(([it, en]) => `<div class="item"><div><b class="it" lang="it">${esc(it)}</b><br><span class="note">${esc(en)}</span></div>${ear(it)}</div>`).join("")}</div><div class="card stack"><h2>Sound to practise</h2><p>${esc(l.sound[0])}</p><div class="row">${ear(l.sound[1])}${ear(l.sound[1], "Slower", .6)}</div></div>${nextBtn("Hear a conversation")}`; $("#next").onclick = next;
+}
+const optsHTML = (o, k, done, a) => `<div class="opts">${o.map((x, j) => `<button type="button" data-k="${k}" data-j="${j}" ${done !== undefined ? "disabled" : ""} class="${done === undefined ? "" : j === a ? "right" : j === done ? "bad" : ""}">${esc(x)}</button>`).join("")}</div>`;
+function stDialogue(b) {
+  const l = L[ses.p.li], st = ses.res.dlg ||= { q: l.quiz.map(q => { const o = shuffle(q.slice(1)); return { o, a: o.indexOf(q[1]) }; }), pick: {}, open: false }; const all = l.dlg.map(d => d[1]);
+  const draw = () => { const done = Object.keys(st.pick).length === l.quiz.length;
+    b.innerHTML = `<div><h1>Listen first</h1><p class="note">Play it as often as you like, then answer. The text opens after your answers.</p></div><div class="row">${ear(all, "Play")}${ear(all, "Play slower", .65)}${done || st.open ? "" : `<button class="small ghost" type="button" id="show">No sound? Show the text</button>`}</div>
+      ${st.open || done ? `<div class="dlg">${l.dlg.map(d => `<div class="bub ${d[0] === "Tu" ? "me" : ""}"><span class="who">${d[0] === "Tu" ? "You" : esc(d[0])}</span><b lang="it">${esc(d[1])}</b>${done ? `<span class="note">${esc(d[2])}</span>` : ""}</div>`).join("")}</div>` : ""}
+      ${l.quiz.map((q, i) => `<div class="card stack"><b>${esc(q[0])}</b>${optsHTML(st.q[i].o, i, st.pick[i], st.q[i].a)}</div>`).join("")}${nextBtn("Your turn", !done)}`;
+    $("#next").onclick = next; if ($("#show")) $("#show").onclick = () => { st.open = true; draw(); }; b.querySelectorAll("[data-k]").forEach(x => x.onclick = () => { st.pick[x.dataset.k] = +x.dataset.j; keepSes(); draw(); }); };
+  draw();
+}
+/* quick listening with random details */
+function makeEars(lis) {
+  const mk = (it, q, right, wrong) => { const o = shuffle([right, ...wrong.slice(0, 2)]); return { it, q, o, a: o.indexOf(right) }; };
+  const num = () => { const n = shuffle([2, 3, 4, 5, 6]); return mk(`Siamo in ${N_IT[n[0]]}.`, "How many people?", String(n[0]), n.slice(1).map(String)); };
+  const time = () => { const h = shuffle([7, 8, 9, 10]), f = Math.random() < .5; return mk(`Il tavolo è alle ${N_IT[h[0]]}${f ? " e mezza" : ""}.`, "What time?", `${h[0]}:${f ? "30" : "00"}`, [`${h[0]}:${f ? "00" : "30"}`, `${h[1]}:${f ? "30" : "00"}`]); };
+  const price = () => { const t = pick([2, 3, 4, 5]), u = pick([2, 3, 6, 7]), n = t * 10 + u; return mk(`Sono ${numWord(n)} euro.`, "How much?", `${n} euros`, [`${n + 10} euros`, `${t * 10 + (u === 2 ? 7 : 2)} euros`]); };
+  const dir = () => { const [a, c] = shuffle([["destra", "right"], ["sinistra", "left"]]); return pick([mk(`Vada dritto, poi a ${a[0]}.`, "Which way?", `Straight, then ${a[1]}`, [`Straight, then ${c[1]}`, `${a[1][0].toUpperCase() + a[1].slice(1)}, then straight`]), mk(`È la seconda strada a ${a[0]}.`, "Which street?", `Second on the ${a[1]}`, [`First on the ${a[1]}`, `Second on the ${c[1]}`])]); };
+  const phr = li => { const s = shuffle(L[li].ph); return mk(s[0][0], "What does it mean?", s[0][1], [s[1][1], s[2][1]]); };
+  const kind = { 1: [num, time], 2: [price, time], 3: [dir, dir] }; const out = []; lis.forEach(li => { const s = kind[L[li].b]; if (s) out.push(s[0](), s[1]()); out.push(phr(li), phr(li)); if (!s) out.push(phr(li)); });
+  return shuffle(out.filter((x, i) => out.findIndex(y => y.it === x.it) === i)).slice(0, 6);
+}
+function stCatch(b) {
+  const st = ses.res.ears ||= { i: 0, pick: {}, open: false };
+  const draw = () => { if (st.i >= ses.ears.length) { const ok = ses.ears.filter((e, i) => st.pick[i] === e.a).length; b.innerHTML = `<h1>Quick listening</h1><p>${ok} of ${ses.ears.length} right.</p>${nextBtn()}`; $("#next").onclick = next; return; }
+    const e = ses.ears[st.i], d = st.pick[st.i];
+    b.innerHTML = `<div><h1>Quick listening</h1><p class="note">${st.i + 1} of ${ses.ears.length}</p></div><div class="card stack"><div class="row">${ear(e.it, "Play")}${ear(e.it, "Slower", .6)}${d === undefined && !st.open ? `<button class="small ghost" type="button" id="show">No sound? Show the text</button>` : ""}</div>${d !== undefined || st.open ? `<b class="it" lang="it">${esc(e.it)}</b>` : ""}<b>${e.q}</b>${optsHTML(e.o, 0, d, e.a)}</div>${nextBtn("Next", d === undefined)}`;
+    if ($("#show")) $("#show").onclick = () => { st.open = true; draw(); }; b.querySelectorAll("[data-k]").forEach(x => x.onclick = () => { st.pick[st.i] = +x.dataset.j; keepSes(); draw(); }); $("#next").onclick = () => { st.i++; st.open = false; keepSes(); draw(); if (st.i < ses.ears.length) speak(ses.ears[st.i].it); }; };
+  draw();
+}
+
+/* ---------- conversation ---------- */
+const cur = rp => rp.slots.findIndex(s => !s.done);
+function stRole(b) {
+  const rp = ses.rps[ses.r], strict = NOHELP.includes(ses.p.kind), many = ses.rps.length > 1, c = cur(rp), over = rp.done || rp.quit, last = rp.turns[rp.turns.length - 1];
+  b.innerHTML = `<div><h1>${many ? `Conversation ${ses.r + 1} of ${ses.rps.length}` : "Conversation"}</h1><p>${esc(rp.scene)}</p></div>
+    <div class="card"><ul class="goals tasks">${rp.slots.map((s, i) => `<li class="${s.done ? "done" : i === c ? "now" : ""}"><span class="tick">${s.done ? "✓" : ""}</span><span>${esc(s.task)}</span></li>`).join("")}</ul></div>
+    <div class="dlg">${rp.turns.map((t, i) => t.w ? `<div class="bub"><span class="who">${esc(rp.who)}</span><b lang="it">${esc(t.it)}</b>${!strict || t.show ? `<span class="note">${esc(t.en)}</span>` : ""}<div class="row">${ear(t.it)}${strict && !t.show && i === rp.turns.length - 1 && !over ? `<button class="small ghost" type="button" id="en">Show English</button>` : ""}</div></div>` : `<div class="bub me"><span class="who">You</span><b lang="it">${esc(t.it)}</b></div>${t.no ? `<div class="fb wrong"><span>${esc(t.no)}</span></div>` : ""}`).join("")}</div>
+    ${over ? `<div class="fb ${rp.done ? "correct" : "almost"}"><strong>${rp.done ? "Done. You got everything across." : "Stopped early."}</strong></div>${nextBtn(ses.r + 1 < ses.rps.length ? "Next conversation" : "See your result")}`
+      : `<div>${answerRow("rp", "Answer in Italian", "Send")}${rp.hintAt === c ? `<p class="fb almost" lang="it">${esc(rp.slots[c].hint)}</p>` : ""}</div><div class="spread"><button class="small ghost" type="button" id="hint">Show a hint</button><button class="small ghost" type="button" id="quit">Stop here</button></div>${strict ? `<p class="note">Hints or English make this session a practice run. It then repeats next time.</p>` : ""}`}`;
+  if (over) { $("#next").onclick = () => { if (ses.r + 1 < ses.rps.length) { ses.r++; ses.draft = {}; keepSes(); renderSession(); } else next(); }; return; }
+  if ($("#en")) $("#en").onclick = () => { last.show = 1; rp.helped = true; keepSes(); stRole(b); };
+  $("#hint").onclick = () => { rp.hintAt = c; rp.helped = true; keepSes(); stRole(b); }; $("#quit").onclick = () => { rp.quit = true; keepSes(); stRole(b); };
+  wireAnswer("rp", (v, spoken) => reply(b, rp, v, spoken));
+}
+function reply(b, rp, text, spoken) {
+  spoken ? rp.spoken++ : rp.typed++; const me = { it: text }; rp.turns.push(me);
+  const c = cur(rp), s = rp.slots[c], rescue = RESCUE.some(p => ` ${plain(text)} `.includes(` ${p} `)); const got = rp.slots.map((x, i) => !x.done && fills(x, text, i === c) ? i : -1).filter(i => i >= 0);
+  got.forEach(i => { rp.slots[i].done = true; }); const n = cur(rp);
+  if (n < 0) { rp.done = true; rp.turns.push({ w: 1, it: rp.end[0], en: rp.end[1] }); }
+  else if (got.length) { const a = pick([["Va bene.", "All right."], ["Certo.", "Of course."], ["Benissimo.", "Very good."]]); const x = rp.slots[n]; rp.turns.push({ w: 1, it: `${a[0]} ${x.ask}`, en: `${a[1]} ${x.askEn}` }); }
+  else if (rescue) rp.turns.push({ w: 1, it: `Certo, ripeto. ${s.ask}`, en: `Of course, I'll repeat. ${s.askEn}` });
+  else { rp.fails++; me.no = `Not yet. Your task: ${s.task.charAt(0).toLowerCase() + s.task.slice(1)}.`; const a = ["Scusi, non ho capito.", "Sorry, I didn't understand."]; rp.turns.push({ w: 1, it: `${a[0]} ${s.ask}`, en: `${a[1]} ${s.askEn}` }); }
+  save(); keepSes(); if (b.isConnected && view() === "session") { stRole(b); const t = rp.turns[rp.turns.length - 1]; speak(t.it); $(rp.done ? "#next" : "#rp")?.scrollIntoView({ block: "center" }); }
+}
+
+/* ---------- result ---------- */
+function stWrap(b) {
+  const p = ses.p, strict = NOHELP.includes(p.kind), done = ses.rps.every(r => r.done), clean = ses.rps.every(r => r.done && !r.helped && r.fails <= 3), voice = ses.rps.every(r => r.typed === 0 && r.spoken > 0), ok = strict ? clean : done;
+  if (!ses.saved) {
+    ses.saved = true; if (!S.start) S.start = dayStr(); S.secs = Math.round(S.secs + ses.secs); S.log.push({ d: dayStr(), t: titleOf(p), k: p.kind, ok, voice, s: Math.round(ses.secs) }); S.log = S.log.slice(-400);
+    if (ok && p.kind === "speak" && S.passed[p.li] !== "voice") S.passed[p.li] = voice ? "voice" : "typed"; if (ok && !ses.free && S.pos === ses.pos) S.pos++;
+    dropSes(); save();
+  }
+  const nx = PLAN[S.pos], miss = [...new Map(ses.miss).entries()];
+  b.innerHTML = `<div><h1>${ok ? "Goal reached" : "Not reached yet"}</h1><p>${ok ? `${voice ? "You did it out loud" : "You did it, partly or fully by typing"}: ${esc(canOf(p).charAt(0).toLowerCase() + canOf(p).slice(1))}.` : strict && done ? "You finished, but with hints or more than three misses. This session comes back so you can do it on your own." : "The conversation wasn't finished, so this session comes back next time."}</p></div>
+    ${!voice && ok && micOK() ? `<p class="fb almost">Try answering by voice next time. Speaking is the goal, and typing only gets you halfway.</p>` : ""}
+    <div class="card stack"><h2>Back tomorrow</h2>${miss.length ? miss.map(([it, en]) => `<div class="item"><div><b lang="it">${esc(it)}</b><br><span class="note">${esc(en)}</span></div>${ear(it)}</div>`).join("") : `<p class="note">Nothing missed.</p>`}</div>
+    ${nx ? `<div class="card stack"><h2>Next session</h2><p><b>${esc(titleOf(nx))}</b><br><span class="note">${KIND[nx.kind]}</span></p></div>` : ""}
+    <div class="row"><button class="primary" type="button" id="home">Done for today</button>${ok || ses.free ? "" : `<button class="ghost" type="button" id="skip">Move on anyway</button>`}</div>`;
+  $("#home").onclick = () => { ses = null; go("home"); }; if ($("#skip")) $("#skip").onclick = () => { if (S.pos === ses.pos) { S.pos++; save(); } ses = null; go("home"); };
+}
+
+/* ---------- routing and start ---------- */
+const VIEWS = ["home", "lessons", "progress", "profile", "session"], view = () => VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+const go = v => { if (view() === v) route(); else location.hash = v; };
+const shell = v => { $("nav").hidden = v === "session" || v === "wizard"; $("#back").hidden = v !== "session"; document.querySelectorAll("nav a").forEach(a => a.dataset.v === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); };
+function route() { let v = view(); if (!S.prof && !S.start) v = "home"; wiz = null; try { rec?.abort(); } catch (e) {} VIEWS.forEach(x => { $("#v-" + x).hidden = x !== v; if (x !== v) $("#v-" + x).innerHTML = ""; }); shell(v); ({ home: renderHome, session: renderSession, lessons: renderLessons, progress: renderProgress, profile: renderProfile })[v](); if (v !== "session") scrollTo(0, 0); }
+addEventListener("hashchange", route); $("#back").onclick = () => go("home");
+route();
+try { navigator.storage?.persist?.(); } catch (e) {}
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script></body></html>
