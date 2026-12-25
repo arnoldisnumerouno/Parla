@@ -40,7 +40,7 @@ RUN = r"""async (day0) => {
 }"""
 with sync_playwright() as p:
     d = tempfile.mkdtemp()
-    ctx = p.chromium.launch_persistent_context(d, headless=True, viewport={"width": 360, "height": 740}, color_scheme="dark", service_workers="allow")
+    ctx = p.chromium.launch_persistent_context(d, headless=True, viewport={"width": 360, "height": 740}, color_scheme="light", service_workers="allow")
     ctx.add_init_script(MIC); g = ctx.new_page(); errs = []; reqs = []
     g.on("pageerror", lambda e: errs.append(str(e))); g.on("console", lambda m: errs.append(m.text) if m.type == "error" else None); g.on("request", lambda r: reqs.append(r.url))
     g.goto(URL); g.evaluate("async()=>{localStorage.setItem('gym_v1','keep'); await caches.open('workbox-precache-gym')}")
