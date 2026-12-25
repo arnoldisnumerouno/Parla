@@ -82,8 +82,12 @@ with sync_playwright() as p:
     ok("nothing loads from other sites", all(u.startswith((URL.split("/parla")[0], "data:", "blob:")) for u in reqs), [u for u in reqs if URL.split("/parla")[0] not in u][:3])
     if not LIVE:
         f = pathlib.Path(tmp + "/parla/index.html"); f.write_text(f.read_text().replace('VERSION = "', 'VERSION = "9.')); g.reload(); ok("an update shows on the next open", g.evaluate("VERSION").startswith("9."))
+        f.write_text(f.read_text().replace('VERSION = "9.', 'VERSION = "10.')); g.goto(URL + "#profile"); g.evaluate("location.hash='profile';route()"); g.wait_for_timeout(1200); f.write_text(f.read_text().replace('VERSION = "10.', 'VERSION = "11.'))
+        before = g.evaluate("localStorage.getItem('parla-v2')"); g.click("#reload"); g.wait_for_function("VERSION.startsWith('11.') && document.querySelector('#reload-n')?.textContent.includes('latest version.')")
+        ok("Reload app applies an update and stays on Profile", "Version 11." in g.inner_text("#v-profile")); ok("Reload app keeps progress", g.evaluate("localStorage.getItem('parla-v2')") == before)
+        ok("Reload app saves the new page for offline use", g.evaluate("(async()=>(await (await caches.match('./')).text()).includes('VERSION = \"11.'))()"))
         srv.shutdown(); srv.server_close()
-    ctx.set_offline(True); errs_before = len(errs); g.goto(URL); g.wait_for_selector("#start"); ok("opens offline with progress and fonts", g.evaluate("S.pos===58&&document.fonts.check('700 16px \"Atkinson Hyperlegible\"')")); ctx.set_offline(False); del errs[errs_before:]
+    ctx.set_offline(True); errs_before = len(errs); g.goto(URL); g.wait_for_selector("#start"); ok("opens offline with progress and fonts", g.evaluate("S.pos===58&&document.fonts.check('700 16px \"Atkinson Hyperlegible\"')")); g.evaluate("location.hash='profile'"); g.click("#reload"); g.wait_for_function("document.querySelector('#reload-n').textContent.startsWith('Couldn')"); ok("Reload app explains when offline and can be retried", g.is_enabled("#reload")); ctx.set_offline(False); del errs[errs_before:]
     # delete data, Gym untouched
     g.evaluate("location.hash='profile'"); g.wait_for_selector("#reset"); g.click("#reset"); g.click("#reset"); g.wait_for_timeout(100)
     ok("delete removes PARLA data only", g.evaluate("!localStorage.getItem('parla-v2')&&localStorage.getItem('gym_v1')==='keep'")); ok("Gym's offline files untouched", g.evaluate("caches.has('workbox-precache-gym')"))

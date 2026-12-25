@@ -39,7 +39,7 @@ button,input,select{font:inherit;color:inherit;min-height:48px;border-radius:10p
 <main><section id="v-home" hidden></section><section id="v-lessons" hidden></section><section id="v-progress" hidden></section><section id="v-profile" hidden></section><section id="v-session" hidden></section></main>
 <nav aria-label="Views" hidden><a href="#home" data-v="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Today</a><a href="#lessons" data-v="lessons"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4zM8 9h8M8 13h5"/></svg>Lessons</a><a href="#progress" data-v="progress"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a><a href="#profile" data-v="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</a></nav>
 <script>
-const VERSION = "1.1";
+const VERSION = "1.2";
 const BLANK = { g: "m", from: "far away", city: "Roma", job: "a student" };
 /* ---------- about the learner ---------- */
 const COUNTRIES = [["Albania","dall'Albania","albanese"],["Argentina","dall'Argentina","argentino"],["Australia","dall'Australia","australiano"],["Austria","dall'Austria","austriaco"],["Belgium","dal Belgio","belga"],["Bosnia and Herzegovina","dalla Bosnia","bosniaco"],["Brazil","dal Brasile","brasiliano"],["Bulgaria","dalla Bulgaria","bulgaro"],["Canada","dal Canada","canadese"],["China","dalla Cina","cinese"],["Croatia","dalla Croazia","croato"],["Czechia","dalla Repubblica Ceca","ceco"],["Denmark","dalla Danimarca","danese"],["Finland","dalla Finlandia","finlandese"],["France","dalla Francia","francese"],["Germany","dalla Germania","tedesco"],["Greece","dalla Grecia","greco"],["Hungary","dall'Ungheria","ungherese"],["India","dall'India","indiano"],["Ireland","dall'Irlanda","irlandese"],["Japan","dal Giappone","giapponese"],["Kosovo","dal Kosovo","kosovaro"],["Mexico","dal Messico","messicano"],["Montenegro","dal Montenegro","montenegrino"],["Morocco","dal Marocco","marocchino"],["the Netherlands","dai Paesi Bassi","olandese"],["North Macedonia","dalla Macedonia del Nord","macedone"],["Norway","dalla Norvegia","norvegese"],["the Philippines","dalle Filippine","filippino"],["Poland","dalla Polonia","polacco"],["Portugal","dal Portogallo","portoghese"],["Romania","dalla Romania","rumeno"],["Serbia","dalla Serbia","serbo"],["Slovakia","dalla Slovacchia","slovacco"],["Slovenia","dalla Slovenia","sloveno"],["South Africa","dal Sudafrica","sudafricano"],["Spain","dalla Spagna","spagnolo"],["Sweden","dalla Svezia","svedese"],["Switzerland","dalla Svizzera","svizzero"],["Turkey","dalla Turchia","turco"],["Ukraine","dall'Ucraina","ucraino"],["the United Kingdom","dal Regno Unito","britannico"],["the United States","dagli Stati Uniti","americano"],["far away","da lontano",""]];
@@ -350,12 +350,14 @@ function renderProfile() {
   const p = profile(S.prof || BLANK), cr = !!globalThis.crypto?.subtle;
   $("#v-profile").innerHTML = `<h1>Profile</h1>
     <div class="card stack"><h2>${esc(S.name || "You")}</h2><p lang="it">Vengo ${esc(p.from)}. Abito a ${esc(p.city)}. Sono ${esc(p.job)}.</p><p class="note">Your lessons use these answers.</p><button type="button" id="again">Run setup again</button></div>
+    <div class="card stack"><h2>App version</h2><p>Version ${VERSION}</p><button type="button" id="reload">Reload app</button><p class="note" id="reload-n" role="status">Gets the latest version. Your progress stays.</p></div>
     <div class="card stack"><h2>Minutes a day</h2><div class="seg" role="group" aria-label="Minutes a day">${[10, 20, 30].map(m => `<button type="button" data-m="${m}" aria-pressed="${m === S.minutes}">${m}</button>`).join("")}</div><p class="note">More minutes means more reviews and a second conversation on speaking days.</p></div>
     <div class="card stack"><h2>Backup</h2><p class="note">Copy a code and keep it somewhere safe. Paste it here to restore your progress or move to another phone.</p>
       ${cr ? `<label for="bk-p">Password for the code (optional)</label><input type="password" id="bk-p" autocomplete="off"><p class="note">With a password the code is encrypted. If you forget the password, the code can't be opened.</p>` : ""}
       <button type="button" id="bk-make">Make a backup code</button><textarea id="bk" rows="3" spellcheck="false" autocapitalize="off" aria-label="Backup code" placeholder="Your code appears here, or paste one to restore"></textarea><button type="button" id="bk-load">Restore from this code</button><p class="note" id="bk-n" role="status"></p></div>
-    <div class="card stack"><h2>Your data</h2><p class="note">Your answers, progress and corrections are stored only on this device. When you tap Speak, your browser's speech service turns your voice into text, and may send the audio to its own servers. PARLA itself never stores or sends recordings.</p><button class="ghost" type="button" id="reset">Delete my data</button><button type="button" id="keepit" hidden>Keep my data</button><p class="note" id="reset-n"></p></div><p class="note">${storeNote()} Version ${VERSION}.</p>`;
-  $("#again").onclick = startWiz;
+    <div class="card stack"><h2>Your data</h2><p class="note">Your answers, progress and corrections are stored only on this device. When you tap Speak, your browser's speech service turns your voice into text, and may send the audio to its own servers. PARLA itself never stores or sends recordings.</p><button class="ghost" type="button" id="reset">Delete my data</button><button type="button" id="keepit" hidden>Keep my data</button><p class="note" id="reset-n"></p></div><p class="note">${storeNote()}</p>`;
+  $("#again").onclick = startWiz; $("#reload").onclick = reloadApp;
+  try { if (sessionStorage.getItem("parla-reloaded")) { sessionStorage.removeItem("parla-reloaded"); $("#reload-n").textContent = "You have the latest version."; } } catch (e) {}
   document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { S.minutes = +b.dataset.m; save(); renderProfile(); });
   const say = t => { $("#bk-n").textContent = t; }, pw = () => $("#bk-p")?.value || "";
   $("#bk-make").onclick = async () => { const c = await makeCode(S, pw()); $("#bk").value = c; try { await navigator.clipboard.writeText(c); say("Copied. Keep it somewhere safe."); } catch (e) { $("#bk").select(); say("Select the code and copy it."); } };
@@ -364,6 +366,18 @@ function renderProfile() {
     S = { ...fresh(), ...d, epoch: S.epoch + 1 }; ses = null; dropSes(); applyProf(); save(); renderProfile(); $("#bk-n").textContent = `Restored. Sessions so far: ${S.log.length}.`; };
   $("#keepit").onclick = renderProfile; let sure = false; $("#reset").onclick = () => { if (!sure) { sure = true; $("#reset").textContent = "Delete everything"; $("#reset-n").textContent = "This deletes your progress and answers. Without a backup code, you can't get them back."; $("#keepit").hidden = false; return; }
     S = fresh(S.epoch + 1); ses = null; applyProf(); try { [KEY2, SKEY].forEach(k => localStorage.removeItem(k)); } catch (e) {} startWiz(); };
+}
+
+/* fetch the newest page past every cache, save it for offline use, then restart on it */
+async function reloadApp() {
+  const b = $("#reload"), n = $("#reload-n"); b.disabled = true; n.textContent = "Getting the latest version...";
+  try {
+    const res = await fetch("./?fresh=" + Date.now(), { cache: "no-store", signal: AbortSignal.timeout(15000) }); if (!res.ok) throw new Error("page");
+    if ("caches" in window) for (const k of (await caches.keys()).filter(k => k.startsWith("parla-"))) await (await caches.open(k)).put("./", res.clone());
+    navigator.serviceWorker?.getRegistration().then(r => r?.update()).catch(() => {});
+    try { sessionStorage.setItem("parla-reloaded", "1"); } catch (e) {}
+    location.reload();
+  } catch (e) { b.disabled = false; n.textContent = "Couldn't get the latest version. Check your internet connection, then tap Reload app again."; }
 }
 
 /* ---------- backup code: AES-GCM with a password, plain without ---------- */
