@@ -1,6 +1,6 @@
 /* The page is fetched fresh when online, so updates appear on the next open. The saved copy is for offline use.
    This domain is shared with other apps: only ever touch caches that start with "parla-". */
-const CACHE = "parla-1";
+const CACHE = "parla-2";
 const FILES = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "fonts/bricolage.woff2", "fonts/atkinson-400.woff2", "fonts/atkinson-700.woff2", "fonts/atkinson-ext-400.woff2", "fonts/atkinson-ext-700.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("parla-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
